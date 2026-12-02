@@ -2,9 +2,15 @@
 
 Ladelog ist ein persönliches Logbuch für das Laden eines Elektroautos. Die Seite hält jede Ladung fest, vergleicht die Kosten mit einem Benziner und zeigt eine Ladekarte für Deutschland. Sie läuft als einzelne Datei über GitHub Pages und lässt sich auf dem iPhone als App auf den Homescreen legen.
 
-**Aktuelle Version: 2.5.0 vom 27.11.2026**
+**Aktuelle Version: 2.6.0 vom 02.12.2026**
 
 ## Versionsverlauf
+
+### 2.6 · Wer zahlt?
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 2.6.0 | 02.12.2026 | Beim Erfassen einer Ladung wählst du, ob Flo oder Steffen bezahlt hat, oder trägst unter „Andere“ etwas eigenes ein, zum Beispiel eine Guthabenkarte. Unter dem Reaktor zeigt „Wer zahlt?“, wer wie viel bezahlt hat (gesamt, dieses Jahr, dieser Monat), mit Ausgleich bei halbe-halbe. Der Zahler steht auch im Ladeverlauf, in der CSV-Datei und als Reaktor-Einheit |
 
 ### 2.5 · Screenshot auslesen
 

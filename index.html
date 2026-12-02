@@ -104,6 +104,31 @@ body.hyper .spin1{animation-duration:6s}body.hyper .spin2{animation-duration:3s}
 .kpi span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
 .kpi b{display:block;font-size:24px;margin-top:4px;color:var(--ink)}
 .kpi b em{font-style:normal;font-size:12px;color:var(--lime);margin-left:3px}
+/* Wer zahlt? (seit 2.6.0) */
+.pay{padding:14px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:left}
+.pay .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pay .hd>span{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.pay .hd>span b{color:var(--ink);font-size:13px;letter-spacing:0;margin-left:4px}
+.per{display:flex;gap:4px}
+.per button{appearance:none;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--mute);height:28px;padding:0 9px;border-radius:8px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;cursor:pointer}
+.per button.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.split{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07)}
+.split i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 14px var(--c);transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
+.payers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:700px){.payers{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+.pc{padding:10px 12px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);background:rgba(0,0,0,.3);min-width:0}
+.pc .n{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--c);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc b{display:block;font-size:22px;margin-top:2px;color:var(--ink)}
+.pc small{display:block;font:11px ui-monospace,Menlo,monospace;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay .diff{margin-top:12px;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--mute)}
+.pay .diff b{color:var(--lime)}
+/* Auswahl „Bezahlt von“ im Formular */
+.lbl{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-bottom:5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;border-radius:14px;transition:box-shadow .2s}
+.seg button{appearance:none;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;transition:.2s;min-width:0}
+.seg button.on{background:var(--c,var(--lime));color:#000;border-color:var(--c,var(--lime));box-shadow:0 0 16px var(--c,var(--lime))}
+.seg.err{box-shadow:0 0 0 2px var(--orange),0 0 18px #ff7a1a88}
+#fPayOther{margin:-4px 0 10px}
 
 /* ---------- Duell ---------- */
 .lane{position:relative;margin:12px 0 4px}
@@ -328,7 +353,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
 
 <main class="wrap">
   <div class="top">
-    <div class="logo disp" id="logo"><span>Lade<b>log</b></span><small id="verShort">2.5</small></div>
+    <div class="logo disp" id="logo"><span>Lade<b>log</b></span><small id="verShort">2.6</small></div>
     <div class="tools">
       <button class="chip" id="bSync" title="Synchronisation">SYNC</button>
       <button class="chip" id="bSound" title="Sound">SND</button>
@@ -360,6 +385,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     </div>
     <div class="milestone" id="milestone"></div>
     <div class="kpis" id="kpis"></div>
+    <div class="pay" id="pay"></div>
   </section>
 
   <section class="card tilt">
@@ -420,7 +446,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="log" id="log"></div>
   </section>
 
-  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.5.0</button> · <span id="verDate">27.11.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
+  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.0</button> · <span id="verDate">02.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
 </main>
 
 <button class="fab disp" id="fab" aria-label="Ladung loggen">
@@ -457,6 +483,16 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="grid2">
       <label>Kilometerstand<input type="number" id="fOdo" step="1" min="0" inputmode="numeric" placeholder="z. B. 4120" required></label>
       <label>Gratis?<span class="sw"><input type="checkbox" id="fFree"><i></i><span>Kostenlos geladen</span></span></label>
+    </div>
+    <div id="fPayBox">
+      <span class="lbl" id="fPayLbl">Bezahlt von</span>
+      <div class="seg" id="fPaySeg" role="radiogroup" aria-labelledby="fPayLbl">
+        <button type="button" role="radio" data-p="Flo">Flo</button>
+        <button type="button" role="radio" data-p="Steffen">Steffen</button>
+        <button type="button" role="radio" data-p="*">Andere …</button>
+      </div>
+      <input type="text" id="fPayOther" list="dlPay" maxlength="40" placeholder="z. B. Guthabenkarte, Gutschein" aria-label="Wer oder was hat bezahlt" hidden>
+      <datalist id="dlPay"></datalist>
     </div>
     <label>Notiz (optional)<input type="text" id="fNote" placeholder="z. B. von 20 % auf 80 %"></label>
     <div class="preview" id="fPrev">Gib kWh &amp; Kosten ein …</div>
@@ -600,6 +636,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
    Dritte Zahl: kleine Ergänzungen und Korrekturen.
    Der Kopf zeigt nur die ersten zwei Stellen, die Fußzeile die volle Nummer mit Datum. */
 const CHANGELOG=[
+ ['2.6.0','02.12.2026','Wer zahlt? Beim Erfassen wählst du, ob Flo oder Steffen bezahlt hat, oder trägst etwas anderes ein, etwa eine Guthabenkarte. Unter dem Reaktor zeigt eine Übersicht, wer wie viel bezahlt hat, gesamt, im Jahr oder im Monat, mit Ausgleich bei halbe-halbe. Zahler auch im Ladeverlauf, in der CSV-Datei und als Reaktor-Einheit'],
  ['2.5.0','27.11.2026','Screenshot auslesen: Datum, kWh, Kosten, Ladeart, Anbieter, Ort und Ladedauer werden aus einem Screenshot der Lade-App übernommen. Die Texterkennung läuft nur auf dem Gerät. Am PC auch per Einfügen oder Hineinziehen'],
  ['2.4.5','26.11.2026','Benzinpreis kommt jetzt dreimal täglich über eine GitHub Action, ohne Konto. Tankerkönig-Ersatzquelle entfernt'],
  ['2.4.4','18.11.2026','Diagramme „kWh pro Monat“ und „Winter-Malus“: Balkenhöhen stimmen jetzt mit den Werten überein, höhere Werte haben immer höhere Balken'],
@@ -642,6 +679,23 @@ function save(){
 const typeKey=l=>/schnell|\bdc\b|\(dc\)/i.test(l||'')?'dc':/wallbox|haushalt|zuhause/i.test(l||'')?'home':'ac';
 const TLAB={ac:'AC',dc:'DC',home:'HOME'};
 const ts=c=>{const t=new Date(c.date).getTime();return isNaN(t)?0:t};
+/* ---------- Wer zahlt? (seit 2.6.0) ----------
+   Feld „payer“ an jeder Ladung: 'Flo', 'Steffen' oder Freitext. Ältere Ladungen haben das Feld nicht. */
+const PAYERS=['Flo','Steffen'],PAYER_KEY='ladelog.payer';
+const PAY_COL={Flo:'var(--lime)',Steffen:'var(--cyan)'},PAY_MORE=['var(--pink)','var(--orange)','#b48cff','#ffd23d'],PAY_UNK='#667';
+const payerOf=c=>{const p=String(c&&c.payer||'').trim();if(!p)return '';return PAYERS.find(x=>x.toLowerCase()===p.toLowerCase())||p};
+function payStats(per){
+  const now=new Date();
+  const E=state.charges.filter(c=>{if(per==='all')return true;const d=new Date(c.date);if(isNaN(d))return false;return d.getFullYear()===now.getFullYear()&&(per==='year'||d.getMonth()===now.getMonth())});
+  const m={};PAYERS.forEach(p=>m[p]={k:p,cost:0,n:0,kwh:0});
+  let free=0;
+  E.forEach(c=>{if(!(+c.cost>0)){free++;return}const p=payerOf(c)||'?',o=m[p]=m[p]||{k:p,cost:0,n:0,kwh:0};o.cost+=+c.cost;o.n++;o.kwh+=+c.kwh||0});
+  const L=Object.values(m),total=L.reduce((s,o)=>s+o.cost,0),rank=o=>o.k==='?'?2:PAYERS.includes(o.k)?0:1;
+  L.sort((a,b)=>rank(a)-rank(b)||(rank(a)===0?PAYERS.indexOf(a.k)-PAYERS.indexOf(b.k):b.cost-a.cost));
+  let mi=0;L.forEach(o=>{o.c=o.k==='?'?PAY_UNK:PAY_COL[o.k]||PAY_MORE[mi++%PAY_MORE.length];o.share=total>0?o.cost/total:0});
+  return{L,total,free,count:E.length};
+}
+const paidBy=k=>state.charges.reduce((s,c)=>s+(+c.cost>0&&payerOf(c)===k?+c.cost:0),0);
 
 /* ---------- Auswertung (gleiche Formeln wie 1.0) ---------- */
 function totals(list){
@@ -717,6 +771,8 @@ const gameW=()=>{const g=state.settings.gameW;return g>=50&&g!==610?g:DEFAULTS.g
 let unitIdx=0;
 const UNITS=[
  {u:'€ gespart vs. Ibiza',f:c=>c.saved,fmt:v=>nf(v,0)},
+ {u:'€ fürs Laden bezahlt von Flo 💳',f:()=>paidBy('Flo'),fmt:v=>nf(v,2)},
+ {u:'€ fürs Laden bezahlt von Steffen 💳',f:()=>paidBy('Steffen'),fmt:v=>nf(v,2)},
  {u:'kg CO₂ gespart',f:()=>co2().saved,fmt:v=>nf(v,Math.abs(v)<100?1:0)},
  {u:'Kaffee ☕ gespart',f:c=>c.saved/3.5,fmt:v=>nf(Math.max(v,0),0)},
  {u:'Döner 🥙 gespart',f:c=>c.saved/8,fmt:v=>nf(Math.max(v,0),0)},
@@ -760,7 +816,30 @@ function renderHero(c,animate){
    <div class="kpi"><span>Ausgegeben</span><b>${nf(c.cost)}<em>€</em></b></div>
    <div class="kpi"><span>Ø Preis</span><b>${c.ok?nf(c.avg*100,1):'–'}<em>ct/kWh</em></b></div>
    <div class="kpi"><span>Verbrauch</span><b>${c.cons>0?nf(c.cons,1):'–'}<em>${c.measured?'kWh/100 · echt':'kWh/100 · Annahme'}</em></b></div>`;
+  renderPay();
 }
+let payPer='all';
+function renderPay(){
+  const el=$('#pay');
+  if(!state.charges.length){el.hidden=true;return}
+  el.hidden=false;
+  const S=payStats(payPer),PL={all:'GESAMT',year:'JAHR',month:'MONAT'};
+  const per=`<div class="per">${Object.keys(PL).map(k=>`<button type="button" data-per="${k}" class="${k===payPer?'on':''}">${PL[k]}</button>`).join('')}</div>`;
+  const head=`<div class="hd"><span>Wer zahlt?<b>${eur(S.total)}</b></span>${per}</div>`;
+  if(!(S.total>0)){el.innerHTML=head+`<div class="diff">${S.count?'In diesem Zeitraum wurde nichts bezahlt'+(S.free?' · '+S.free+'× gratis geladen':'')+'.':'In diesem Zeitraum gibt es noch keine Ladung.'}</div>`;return}
+  const show=S.L.filter(o=>o.cost>0||PAYERS.includes(o.k));
+  const bar=`<div class="split">${show.filter(o=>o.cost>0).map(o=>`<i style="--c:${o.c}" data-w="${o.share*100}" title="${esc(o.k==='?'?'Nicht erfasst':o.k)}: ${eur(o.cost)}"></i>`).join('')}</div>`;
+  const cards=show.map(o=>`<div class="pc" style="--c:${o.c}"><div class="n">${esc(o.k==='?'?'Nicht erfasst':o.k)}</div><b>${eur(o.cost)}</b><small>${nf(o.share*100,0)} % · ${o.n}× · ${nf(o.kwh,0)} kWh</small></div>`).join('');
+  const f=S.L.find(o=>o.k==='Flo'),s=S.L.find(o=>o.k==='Steffen'),d=f.cost-s.cost,unk=S.L.find(o=>o.k==='?');
+  const lines=[];
+  if(f.cost>0||s.cost>0)lines.push(Math.abs(d)<.005?'Flo und Steffen haben <b>gleich viel</b> bezahlt.'
+    :`<b>${d>0?'Flo':'Steffen'}</b> hat <b>${eur(Math.abs(d))}</b> mehr bezahlt. Ausgleich bei halbe-halbe: <b>${d>0?'Steffen → Flo':'Flo → Steffen'} ${eur(Math.abs(d)/2)}</b>`+(S.L.some(o=>o.k!=='?'&&!PAYERS.includes(o.k)&&o.cost>0)?' (ohne „Andere“).':'.'));
+  if(S.free)lines.push(S.free+'× gratis geladen, zählt bei niemandem.');
+  if(unk)lines.push(`${unk.n} ${unk.n===1?'Ladung':'Ladungen'} ohne Angabe: im Ladeverlauf über EDIT nachtragen.`);
+  el.innerHTML=head+bar+`<div class="payers">${cards}</div>`+(lines.length?`<div class="diff">${lines.join('<br>')}</div>`:'');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.split i').forEach(i=>i.style.width=i.dataset.w+'%')));
+}
+$('#pay').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;payPer=b.dataset.per;tick();renderPay()});
 const PHOTO={ev:null,fuel:null};
 const avatar=k=>PHOTO[k]?`<img class="av" alt="" src="${PHOTO[k]}">`:'';
 function renderDuel(c){
@@ -914,7 +993,7 @@ function renderLog(){
     return `<div class="entry${e.id===newId?' new':''}" style="animation-delay:${Math.min(i,10)*40}ms">
       <div class="acts"><button data-edit="${esc(e.id)}">EDIT</button><button class="del" data-del="${esc(e.id)}">LÖSCHEN</button></div>
       <div class="t">${esc(e.place)}<span class="tag ${k}">${TLAB[k]}</span>${free?'<span class="tag free">GRATIS</span>':''}<span class="tag ${f.t}">${f.t==='eco'?'ÖKO':'NETZ'}</span></div>
-      <div class="d">${esc(isNaN(d)?e.date:d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}${e.provider?' · '+esc(e.provider):''}${e.note?' · '+esc(e.note):''}</div>
+      <div class="d">${esc(isNaN(d)?e.date:d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}${e.provider?' · '+esc(e.provider):''}${!free&&payerOf(e)?' · 💳 '+esc(payerOf(e)):''}${e.note?' · '+esc(e.note):''}</div>
       <div class="r"><span>${e.kwh>0?nfk(e.kwh)+' kWh':'– kWh'}</span><span>${free?'0,00 €':eur(e.cost)}${e.kwh>0&&!free?'<small> · '+nf(e.cost/e.kwh*100,0)+' ct/kWh</small>':''}</span></div>
       <div class="cell"><i style="width:${(+e.kwh||0)/mx*100}%"></i></div>
       <div class="d">${meta?meta+' · ':''}${e.kwh>0?nf(sv,1)+' kg CO₂ gespart':''}</div></div>`}).join('')
@@ -930,6 +1009,7 @@ function datalists(){
   const uniq=k=>[...new Set(state.charges.map(e=>e[k]).filter(Boolean))];
   $('#dlPlace').innerHTML=uniq('place').map(v=>`<option value="${esc(v)}">`).join('');
   $('#dlProv').innerHTML=uniq('provider').map(v=>`<option value="${esc(v)}">`).join('');
+  $('#dlPay').innerHTML=[...new Set(state.charges.map(payerOf).filter(p=>p&&!PAYERS.includes(p)))].map(v=>`<option value="${esc(v)}">`).join('');
 }
 function renderMeasured(){
   const m=measuredConsumption();
@@ -1119,7 +1199,22 @@ $('#askYes').onclick=()=>{const f=askFn;askFn=null;dAsk.close();if(f)f()};
 /* ---------- Ladung erfassen / bearbeiten ---------- */
 const dAdd=$('#dAdd');
 function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
-function setFree(on){$('#fFree').checked=on;$('#fCost').disabled=on;if(on)$('#fCost').value=''}
+function setFree(on){$('#fFree').checked=on;$('#fCost').disabled=on;if(on)$('#fCost').value='';$('#fPayBox').hidden=on}
+/* „Bezahlt von“: '' = nichts gewählt, 'Flo'/'Steffen', sonst Freitext */
+let paySel='';
+function setPayer(p){
+  p=String(p||'').trim();const m=PAYERS.find(x=>x.toLowerCase()===p.toLowerCase());
+  paySel=m||(p?'*':'');
+  document.querySelectorAll('#fPaySeg [data-p]').forEach(b=>{const on=b.dataset.p===paySel;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);b.style.setProperty('--c',PAY_COL[b.dataset.p]||'var(--pink)')});
+  const o=$('#fPayOther');o.hidden=paySel!=='*';if(paySel==='*'&&!m&&p&&p!=='*')o.value=p;if(paySel!=='*')o.value='';
+  $('#fPaySeg').classList.remove('err');
+}
+function payerValue(){return paySel==='*'?(()=>{const t=$('#fPayOther').value.trim();return PAYERS.find(x=>x.toLowerCase()===t.toLowerCase())||t})():paySel}
+$('#fPaySeg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b)return;tick();
+  if(b.dataset.p==='*'){setPayer('*');const o=$('#fPayOther');setTimeout(()=>o.focus(),30)}else setPayer(b.dataset.p);
+});
+$('#fPayOther').addEventListener('input',()=>$('#fPaySeg').classList.remove('err'));
 function prev(){
   const kwh=parseFloat($('#fKwh').value),free=$('#fFree').checked,cost=free?0:parseFloat($('#fCost').value);
   if(!(kwh>0)||(!free&&!(cost>=0))){$('#fPrev').innerHTML='Gib kWh &amp; Kosten ein …';return}
@@ -1134,9 +1229,9 @@ function openAdd(id){
   if(id){
     const c=state.charges.find(x=>x.id===id);if(!c){editingId=null}
     else{$('#fDate').value=c.date;$('#fType').value=c.type;$('#fPlace').value=c.place;$('#fProv').value=c.provider||'';
-      $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||''}
+      $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||'';setPayer(c.payer||'')}
   }
-  if(!editingId){$('#fDate').value=nowLocal();setFree(false)}
+  if(!editingId){$('#fDate').value=nowLocal();setFree(false);let lp='';try{lp=localStorage.getItem(PAYER_KEY)||''}catch(e){}setPayer(PAYERS.includes(lp)?lp:'')}
   $('#fTitle').textContent=editingId?'Ladung bearbeiten':'Neue Ladung';
   $('#fSubmit').textContent=editingId?'⚡ Änderungen speichern':'⚡ Speichern';
   prev();tick();dAdd.showModal();
@@ -1330,7 +1425,7 @@ function scanFill(r){
   prev();
   if(!got.length){scanSt('<b>Keine Ladedaten gefunden.</b> Am besten die Zusammenfassung aus der Lade-App nehmen, auf der kWh und Betrag stehen.','err');return}
   const price=r.kwh>0&&r.cost>0?` · ${nf(r.cost/r.kwh*100,1)} ct/kWh`:'';
-  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand bitte selbst eintragen.`);
+  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand${r.cost>0?(paySel?' und Zahler ('+esc(payerValue()||'Andere')+')':' und wer bezahlt hat'):''} bitte selbst ${r.cost>0&&paySel?'prüfen':'eintragen'}.`);
   tick();
   if(!$('#fOdo').value){const o=$('#fOdo');o.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>o.focus({preventScroll:true}),350)}
 }
@@ -1363,10 +1458,17 @@ $('#fAdd').onsubmit=e=>{
   e.preventDefault();actx();
   const odo=parseFloat($('#fOdo').value),err=odoProblem($('#fDate').value,odo,editingId);
   if(err){const o=$('#fOdo');o.setCustomValidity(err);o.reportValidity();return}
-  const free=$('#fFree').checked,wasEdit=!!editingId;
+  const free=$('#fFree').checked,wasEdit=!!editingId,costIn=free?0:(parseFloat($('#fCost').value)||0),payer=costIn>0?payerValue():'';
+  if(costIn>0&&!payer&&(!wasEdit||paySel==='*')){
+    const sg=$('#fPaySeg');sg.classList.add('err');sg.scrollIntoView({block:'center',behavior:'smooth'});
+    toast(paySel==='*'?'Bitte eintragen, wer oder was bezahlt hat':'Bitte wählen, wer bezahlt hat');
+    if(paySel==='*')setTimeout(()=>$('#fPayOther').focus({preventScroll:true}),300);return;
+  }
+  if(PAYERS.includes(payer))try{localStorage.setItem(PAYER_KEY,payer)}catch(e){}
   const beforeB=new Set(BADGES.filter(b=>b.t(calc(),state.charges)).map(b=>b.n));
   const entry={id:editingId||uid(),date:$('#fDate').value,place:$('#fPlace').value.trim()||'Unbekannt',provider:$('#fProv').value.trim(),type:$('#fType').value,
     kwh:parseFloat($('#fKwh').value)||0,cost:free?0:(parseFloat($('#fCost').value)||0),odo:odo||0,note:$('#fNote').value.trim(),updated:Date.now()};
+  if(payer)entry.payer=payer;
   if(wasEdit)state.charges=state.charges.map(c=>c.id===editingId?entry:c);else state.charges.push(entry);
   newId=entry.id;save();dAdd.close();
   const c=calc(),nw=BADGES.filter(b=>b.t(c,state.charges)).find(b=>!beforeB.has(b.n));
@@ -1397,7 +1499,7 @@ function enterDemo(){
   for(let i=0;i<16;i++){
     const p=P[i%P.length],kwh=+(8+((i*7)%22)+(i%3)*.7).toFixed(1);odo+=Math.round(kwh/(.138+((i*3)%5)*.004));
     const d=new Date(Date.now()-(16-i)*5.4*864e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-    ch.push({id:'demo'+i,date:d.toISOString().slice(0,16),place:p[0],provider:p[1],type:p[2],kwh,cost:+(kwh*p[3]).toFixed(2),odo,note:'',updated:0});
+    ch.push({id:'demo'+i,date:d.toISOString().slice(0,16),place:p[0],provider:p[1],type:p[2],kwh,cost:+(kwh*p[3]).toFixed(2),odo,note:'',payer:i===9?'Guthabenkarte':i%3===2?'Steffen':'Flo',updated:0});
   }
   demo=true;state={charges:ch,settings:{...DEFAULTS},deleted:{},settingsUpdated:0};render(true);
 }
@@ -1438,8 +1540,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 $('#bJson').onclick=()=>{if(demo){msg2('In der Demo nicht möglich.');return}download('ladelog-sicherung-'+today()+'.json',JSON.stringify(state,null,2),'application/json');msg2('Sicherung heruntergeladen.')};
 $('#bCsv').onclick=()=>{
   if(demo){msg2('In der Demo nicht möglich.');return}
-  const head=['Datum','Ort','Anbieter','Art','kWh','Kosten EUR','Kilometerstand','Notiz'],q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const rows=state.charges.slice().sort((a,b)=>a.date<b.date?-1:1).map(c=>[c.date.replace('T',' '),c.place,c.provider,c.type,String(c.kwh).replace('.',','),String(c.cost).replace('.',','),c.odo||'',c.note||''].map(q).join(';'));
+  const head=['Datum','Ort','Anbieter','Art','kWh','Kosten EUR','Bezahlt von','Kilometerstand','Notiz'],q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=state.charges.slice().sort((a,b)=>a.date<b.date?-1:1).map(c=>[c.date.replace('T',' '),c.place,c.provider,c.type,String(c.kwh).replace('.',','),String(c.cost).replace('.',','),+c.cost>0?payerOf(c):'gratis',c.odo||'',c.note||''].map(q).join(';'));
   download('ladelog-'+today()+'.csv','﻿'+head.join(';')+'\n'+rows.join('\n'),'text/csv;charset=utf-8');msg2('CSV heruntergeladen.');
 };
 $('#bImport').onclick=()=>{if(demo)exitDemo();$('#fileIn').click()};
