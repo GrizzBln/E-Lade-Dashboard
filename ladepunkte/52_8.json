@@ -101,6 +101,8 @@
 {"id":"on14299366398","lat":52.843128,"lon":8.064732,"src":"o","tags":{"charge":"EUR","osm":"2026-10","socket:type2_combo":"1"}},
 {"id":"on14299993899","lat":52.040443,"lon":8.146968,"src":"o","tags":{"osm":"2026-10"}},
 {"id":"on14300726446","lat":52.843983,"lon":8.064797,"src":"o","tags":{"capacity":"20","fee":"yes","osm":"2026-10","socket:type2":"1"}},
+{"id":"on14427784963","lat":52.005089,"lon":8.618309,"src":"o","tags":{"capacity":"4","fee":"yes","name":"MAN","opening_hours":"24/7","operator":"E.ON Drive Infrastructure GmbH","osm":"2026-11","socket:type2_combo":"2","socket:type2_combo:output":"400 kW"}},
+{"id":"on14438120943","lat":52.037765,"lon":8.576491,"src":"o","tags":{"capacity":"2","fee":"yes","opening_hours":"24/7","operator":"Lidl","osm":"2026-12","socket:type2_combo":"2","socket:type2_combo:output":"50 kW"}},
 {"id":"on1747348345","lat":52.273613,"lon":8.04538,"src":"o","tags":{"addr:city":"Osnabrück","addr:postcode":"49074","addr:street":"Kamp","capacity":"2","name":"Ladestation Am Kamp","opening_hours":"24/7","operator":"Stadtwerke Osnabrück","osm":"2022-07","socket:schuko":"2","socket:type2":"2"}},
 {"id":"on2294863966","lat":52.23926,"lon":8.516722,"src":"o","tags":{"osm":"2019-09"}},
 {"id":"on2294895534","lat":52.239293,"lon":8.516722,"src":"o","tags":{"osm":"2019-08"}},

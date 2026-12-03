@@ -76,6 +76,7 @@
 {"id":"on13985512174","lat":47.925553,"lon":9.253354,"src":"o","tags":{"osm":"2026-09"}},
 {"id":"on14054812493","lat":47.790052,"lon":9.615694,"src":"o","tags":{"osm":"2026-07"}},
 {"id":"on14082839156","lat":47.67081,"lon":9.352277,"src":"o","tags":{"fee":"yes","osm":"2026-08"}},
+{"id":"on14426137343","lat":47.849607,"lon":9.011048,"src":"o","tags":{"operator":"Lidl","osm":"2026-11"}},
 {"id":"on4778856583","lat":47.714176,"lon":9.402688,"src":"o","tags":{"capacity":"10","fee":"yes","opening_hours":"24/7","operator":"SAP SE","osm":"2026-05","socket:type2":"10","socket:type2:output":"22 kW"}},
 {"id":"on5252751843","lat":47.664041,"lon":9.48266,"src":"o","tags":{"capacity":"3","charge":"0,70 EUR/kWh","fee":"yes","operator":"Allego","osm":"2026-05","socket:ccs":"1","socket:ccs:output":"50 kW","socket:chademo":"1","socket:chademo:output":"50 kW","socket:type2":"1","socket:type2:output":"43 kW"}},
 {"id":"on5465209032","lat":47.925561,"lon":9.250254,"src":"o","tags":{"capacity":"1","fee":"no","opening_hours":"24/7","operator":"Rainer Schmauder","osm":"2019-07","socket:schuko":"1"}},
