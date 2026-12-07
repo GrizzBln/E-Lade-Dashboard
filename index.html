@@ -446,7 +446,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="log" id="log"></div>
   </section>
 
-  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.0</button> · <span id="verDate">02.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
+  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.1</button> · <span id="verDate">07.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
 </main>
 
 <button class="fab disp" id="fab" aria-label="Ladung loggen">
@@ -484,6 +484,10 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
       <label>Kilometerstand<input type="number" id="fOdo" step="1" min="0" inputmode="numeric" placeholder="z. B. 4120" required></label>
       <label>Gratis?<span class="sw"><input type="checkbox" id="fFree"><i></i><span>Kostenlos geladen</span></span></label>
     </div>
+    <div class="grid2">
+      <label>Akku vorher in %<input type="number" id="fSocA" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 30"></label>
+      <label>Akku nachher in %<input type="number" id="fSocB" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 80"></label>
+    </div>
     <div id="fPayBox">
       <span class="lbl" id="fPayLbl">Bezahlt von</span>
       <div class="seg" id="fPaySeg" role="radiogroup" aria-labelledby="fPayLbl">
@@ -494,7 +498,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
       <input type="text" id="fPayOther" list="dlPay" maxlength="40" placeholder="z. B. Guthabenkarte, Gutschein" aria-label="Wer oder was hat bezahlt" hidden>
       <datalist id="dlPay"></datalist>
     </div>
-    <label>Notiz (optional)<input type="text" id="fNote" placeholder="z. B. von 20 % auf 80 %"></label>
+    <label>Notiz (optional)<input type="text" id="fNote" placeholder="z. B. Ladedauer 45 min"></label>
     <div class="preview" id="fPrev">Gib kWh &amp; Kosten ein …</div>
     <div class="btns"><button type="button" class="btn" id="fCancel">Abbrechen</button><button class="btn pri" type="submit" id="fSubmit">⚡ Speichern</button></div>
   </form>
@@ -505,7 +509,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
   <div class="dlg">
     <h3 class="disp">Reaktor-Setup</h3>
     <form id="setForm" onsubmit="return false">
-      <label>Verbrauch<span class="sw"><input type="checkbox" id="sMeasured"><i></i><span>aus Kilometerständen berechnen</span></span></label>
+      <label>Verbrauch<span class="sw"><input type="checkbox" id="sMeasured"><i></i><span>aus Akkustand und Kilometerständen berechnen</span></span></label>
       <div class="grid2">
         <label>Ersatzwert Dolphin Surf (kWh/100 km)<input type="number" id="sEv" step="0.1" inputmode="decimal"></label>
         <label>Ibiza (l/100 km)<input type="number" id="sFuel" step="0.1" inputmode="decimal"></label>
@@ -636,6 +640,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
    Dritte Zahl: kleine Ergänzungen und Korrekturen.
    Der Kopf zeigt nur die ersten zwei Stellen, die Fußzeile die volle Nummer mit Datum. */
 const CHANGELOG=[
+ ['2.6.1','07.12.2026','Verbrauch pro Ladung korrigiert: Bisher wurden die kWh der Ladung durch die Kilometer seit der letzten Ladung geteilt, das ergab nach Teilladungen Werte wie 320 kWh/100 km. Jetzt zählt, wie viel Akku zwischen zwei Ladungen verbraucht wurde. Neue Felder „Akku vorher/nachher in %“, ältere Angaben wie „von 54% auf 97%“ in der Notiz werden erkannt. Gilt auch für Gesamtverbrauch, Winter-Malus und Hall of Fame'],
  ['2.6.0','02.12.2026','Wer zahlt? Beim Erfassen wählst du, ob Flo oder Steffen bezahlt hat, oder trägst etwas anderes ein, etwa eine Guthabenkarte. Unter dem Reaktor zeigt eine Übersicht, wer wie viel bezahlt hat, gesamt, im Jahr oder im Monat, mit Ausgleich bei halbe-halbe. Zahler auch im Ladeverlauf, in der CSV-Datei und als Reaktor-Einheit'],
  ['2.5.0','27.11.2026','Screenshot auslesen: Datum, kWh, Kosten, Ladeart, Anbieter, Ort und Ladedauer werden aus einem Screenshot der Lade-App übernommen. Die Texterkennung läuft nur auf dem Gerät. Am PC auch per Einfügen oder Hineinziehen'],
  ['2.4.5','26.11.2026','Benzinpreis kommt jetzt dreimal täglich über eine GitHub Action, ohne Konto. Tankerkönig-Ersatzquelle entfernt'],
@@ -703,7 +708,27 @@ function totals(list){
   list.forEach(c=>{t.cost+=c.cost||0;t.kwh+=c.kwh||0;if(!c.cost)t.free++;if(c.kwh>0){t.costWithKwh+=c.cost||0;t.kwhWithCost+=c.kwh}});
   return t;
 }
+/* ---------- Akkustand und Verbrauch (seit 2.6.1) ----------
+   Verbrauch einer Strecke = (Akku nach der vorigen Ladung − Akku vor dieser Ladung) × kWh pro 1 % Akku.
+   kWh pro 1 % wird aus den eigenen Ladungen gelernt (Summe kWh / Summe geladene Prozent), also wie an der Säule bezahlt. */
+const SOC_RE=/(\d{1,3}(?:[.,]\d)?)\s*%\s*(?:auf|bis|→|->|–|-)\s*(?:ca\.?\s*)?(\d{1,3}(?:[.,]\d)?)\s*%/i;
+const pct=v=>{const n=parseFloat(String(v==null?'':v).replace(',','.'));return n>=0&&n<=100?n:null};
+function socOf(c){
+  let a=pct(c&&c.socFrom),b=pct(c&&c.socTo);
+  if(a===null&&b===null){const m=SOC_RE.exec(c&&c.note||'');if(m){a=pct(m[1]);b=pct(m[2])}}
+  if(a!==null&&b!==null&&!(b>a))return null;
+  return a===null&&b===null?null:{a,b};
+}
+function kwhPerPct(){
+  let k=0,p=0;state.charges.forEach(c=>{const o=socOf(c);if(o&&o.a!==null&&o.b!==null&&c.kwh>0&&o.b-o.a>=5){k+=+c.kwh;p+=o.b-o.a}});
+  return p>=10?k/p:0;
+}
+function socConsumption(){
+  const S=segments().filter(x=>x.cons!==null),km=S.reduce((a,x)=>a+x.km,0),en=S.reduce((a,x)=>a+x.energy,0);
+  return km>=100?{value:en/km*100,km,soc:true,kpp:kwhPerPct()}:null;
+}
 function measuredConsumption(){
+  const sc=socConsumption();if(sc)return sc;
   const list=state.charges.slice().sort((a,b)=>a.date<b.date?-1:1);
   let a=-1,b=-1;
   list.forEach((c,i)=>{if(c.odo>0){if(a<0)a=i;b=i}});
@@ -729,7 +754,7 @@ function calc(){
   const km=odo>0?odo:(d.ok?d.km:0),ok=km>0&&d.fuel100>0&&t.kwhWithCost>0;
   const avg=t.kwhWithCost>0?t.costWithKwh/t.kwhWithCost:0;
   return{kwh:t.kwh,cost:t.cost,cons:d.evKwh,kmEq:km,litres:km*s.fuelL/100,saved:ok?km/100*d.fuel100-t.cost:0,avg,
-    evPer100:avg*(d.evKwh||0),icePer100:d.fuel100,n:t.count,ok,measured:d.measured,odo};
+    evPer100:avg*(d.evKwh||0),icePer100:d.fuel100,n:t.count,ok,measured:d.measured,soc:!!(d.measured&&d.mm&&d.mm.soc),odo};
 }
 
 /* ---------- CO2: Stromherkunft je Anbieter (recherchiert Nov 2026) ---------- */
@@ -855,7 +880,7 @@ function renderDuel(c){
    <div class="verdict">${hasEv?(evWin
       ?`Pro 100 km zahlst du elektrisch <b>${eur(b-a)}</b> weniger – das sind <b>${nf((1-a/b)*100,0)} %</b> Rabatt. Auf den bisher <b>${nf(c.kmEq,0)} km</b> (${c.odo>0?'letzter Kilometerstand':'geschätzt'}) bist du <b>${eur(c.saved)}</b> im ${c.saved>=0?'Plus':'Minus'}.`
       :`Aktuell ist der Ibiza pro 100 km <b>${eur(a-b)}</b> günstiger – mehr Gratis- &amp; Heimladungen drehen das.`)
-      +`<br><span style="color:var(--mute);font-size:12px">Strom: Ø ${eur(c.avg)}/kWh × ${nf(c.cons,1)} kWh/100 km (${c.measured?'aus deinen Kilometerständen':'Ersatzwert'}). Benzin: ${nf(state.settings.fuelL,1)} l × ${nf(state.settings.fuelPrice,3)} €${state.settings.fuelAuto&&fuelCfg.last?' (automatisch, Stand '+new Date(fuelCfg.last).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+')':''}. Ersparnis = Benzinkosten für diese Kilometer minus alles, was du fürs Laden bezahlt hast. Kürzerer Balken = günstiger.</span>`
+      +`<br><span style="color:var(--mute);font-size:12px">Strom: Ø ${eur(c.avg)}/kWh × ${nf(c.cons,1)} kWh/100 km (${c.measured?(c.soc?'aus Akkustand und Kilometerständen':'aus deinen Kilometerständen'):'Ersatzwert'}). Benzin: ${nf(state.settings.fuelL,1)} l × ${nf(state.settings.fuelPrice,3)} €${state.settings.fuelAuto&&fuelCfg.last?' (automatisch, Stand '+new Date(fuelCfg.last).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+')':''}. Ersparnis = Benzinkosten für diese Kilometer minus alles, was du fürs Laden bezahlt hast. Kürzerer Balken = günstiger.</span>`
       :'Sobald die erste Ladung mit kWh drin ist, startet das Rennen.'}</div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.pod').forEach(p=>p.style.width=p.dataset.w+'%')));
 }
@@ -982,14 +1007,13 @@ let showAll=false;
 function renderLog(){
   const asc=state.charges.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   if(!asc.length){$('#log').innerHTML='<div class="empty">Noch nichts geloggt. Tipp auf den grünen Knopf ⚡<br><button class="btn sm" id="bDemo">Demo ansehen</button></div>';return}
-  const info={};let prevOdo=null;
-  asc.forEach(c=>{let seg=null,cons=null;if(c.odo>0&&prevOdo!==null&&c.odo>prevOdo){seg=c.odo-prevOdo;if(c.kwh>0)cons=c.kwh/seg*100}info[c.id]={seg,cons};if(c.odo>0)prevOdo=c.odo});
+  const info={};segments().forEach(x=>info[x.c.id]={seg:x.km,cons:x.cons,used:x.used});
   const E=asc.slice().reverse(),mx=Math.max(...E.map(e=>+e.kwh||0),1),list=showAll?E:E.slice(0,12);
   const cc=calc(),sp=state.settings;
   $('#log').innerHTML=list.map((e,i)=>{
     const d=new Date(e.date),free=!(+e.cost>0),f=ef(e),k=typeKey(e.type),I=info[e.id]||{};
     const sv=e.kwh>0&&cc.cons>0?(e.kwh/cc.cons*sp.fuelL*sp.petrol-e.kwh*f.g)/1000:0;
-    const meta=[e.odo>0?nf(e.odo,0)+' km':null,I.seg?'Strecke '+nf(I.seg,0)+' km':null,I.cons?nf(I.cons,1)+' kWh/100 km':null].filter(Boolean).join(' · ');
+    const meta=[e.odo>0?nf(e.odo,0)+' km':null,I.seg?'Strecke '+nf(I.seg,0)+' km':null,I.cons!=null?(I.used<5?'≈ ':'')+nf(I.cons,1)+' kWh/100 km':null].filter(Boolean).join(' · ');
     return `<div class="entry${e.id===newId?' new':''}" style="animation-delay:${Math.min(i,10)*40}ms">
       <div class="acts"><button data-edit="${esc(e.id)}">EDIT</button><button class="del" data-del="${esc(e.id)}">LÖSCHEN</button></div>
       <div class="t">${esc(e.place)}<span class="tag ${k}">${TLAB[k]}</span>${free?'<span class="tag free">GRATIS</span>':''}<span class="tag ${f.t}">${f.t==='eco'?'ÖKO':'NETZ'}</span></div>
@@ -1013,7 +1037,8 @@ function datalists(){
 }
 function renderMeasured(){
   const m=measuredConsumption();
-  $('#measured').textContent=m?`Gemessen aus deinen Kilometerständen: ca. ${nf(m.value,1)} kWh pro 100 km über ${nf(m.km,0)} km.`:'Sobald du mindestens zwei Ladungen mit Kilometerstand hast, wird der Verbrauch berechnet. Bis dahin gilt der Ersatzwert.';
+  $('#measured').textContent=m&&m.soc?`Gemessen aus Akkustand und Kilometerständen: ca. ${nf(m.value,1)} kWh pro 100 km über ${nf(m.km,0)} km. 1 % Akku sind bei dir etwa ${nf(m.kpp,2)} kWh an der Säule.`
+    :m?`Gemessen aus deinen Kilometerständen: ca. ${nf(m.value,1)} kWh pro 100 km über ${nf(m.km,0)} km. Genauer wird es, wenn du bei jeder Ladung den Akku vorher und nachher einträgst.`:'Sobald du mindestens zwei Ladungen mit Kilometerstand hast, wird der Verbrauch berechnet. Bis dahin gilt der Ersatzwert.';
 }
 let hyper=false,soundOn=true;
 try{hyper=localStorage.getItem(HYPER_KEY)==='on';soundOn=localStorage.getItem(SOUND_KEY)!=='off'}catch(e){}
@@ -1071,27 +1096,32 @@ let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add
 
 /* ---------- Strecken, Winter-Malus, Ladetyp, Hall of Fame, Wrapped ---------- */
 function segments(){
-  const asc=state.charges.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),out=[];let prev=null;
+  const asc=state.charges.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),out=[],kpp=kwhPerPct();let prevO=null,prev=null;
   asc.forEach(c=>{
     if(c.odo>0){
-      if(prev&&c.odo>prev.odo){const km=c.odo-prev.odo;out.push({c,km,kwh:+c.kwh||0,cons:c.kwh>0?c.kwh/km*100:null,date:new Date(c.date)})}
-      prev=c;
+      if(prevO&&c.odo>prevO.odo){
+        const km=c.odo-prevO.odo,sp=prev===prevO?socOf(prev):null,sc=socOf(c);let used=null,energy=null,cons=null;
+        if(kpp&&sp&&sc&&sp.b!==null&&sc.a!==null&&sp.b>sc.a){used=sp.b-sc.a;energy=used*kpp;cons=energy/km*100;if(cons<4||cons>60){used=energy=cons=null}}
+        out.push({c,km,kwh:+c.kwh||0,used,energy,cons,date:new Date(c.date)});
+      }
+      prevO=c;
     }
+    prev=c;
   });
   return out;
 }
 const dtShort=e=>{const d=new Date(e.date);return isNaN(d)?'':d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'2-digit'})};
 function renderWinter(){
-  const S=segments().filter(s=>s.kwh>0&&!isNaN(s.date)),m={},el=$('#winter');
-  S.forEach(s=>{const k=s.date.getFullYear()*100+s.date.getMonth();const o=m[k]=m[k]||{y:s.date.getFullYear(),mo:s.date.getMonth(),kwh:0,km:0};o.kwh+=s.kwh;o.km+=s.km});
+  const S=segments().filter(s=>s.cons!==null&&!isNaN(s.date)),m={},el=$('#winter');
+  S.forEach(s=>{const k=s.date.getFullYear()*100+s.date.getMonth();const o=m[k]=m[k]||{y:s.date.getFullYear(),mo:s.date.getMonth(),kwh:0,km:0};o.kwh+=s.energy;o.km+=s.km});
   const arr=Object.keys(m).sort().slice(-12).map(k=>({...m[k],cons:m[k].kwh/m[k].km*100}));
-  if(arr.length<2){el.innerHTML='<div class="empty">Sobald Strecken aus zwei verschiedenen Monaten vorliegen, siehst du hier, wie Kälte und Wetter deinen Verbrauch verändern.</div>';return}
+  if(arr.length<2){el.innerHTML='<div class="empty">Sobald Strecken mit Akkustand aus zwei verschiedenen Monaten vorliegen, siehst du hier, wie Kälte und Wetter deinen Verbrauch verändern.</div>';return}
   const mx=Math.max(...arr.map(a=>a.cons)),mn=Math.min(...arr.map(a=>a.cons)),best=arr.find(a=>a.cons===mn),worst=arr.find(a=>a.cons===mx);
   const c=calc(),multi=arr[0].y!==arr[arr.length-1].y;
   const lab=a=>new Date(a.y,a.mo,1).toLocaleDateString('de-DE',multi?{month:'short',year:'2-digit'}:{month:'short'});
   el.innerHTML=`<div class="months">${arr.map(a=>{const t=mx>mn?(a.cons-mn)/(mx-mn):0,hue=Math.round(95-t*75);
     return `<div class="mcol"><em class="wv" style="color:hsl(${hue},100%,60%)">${nf(a.cons,1)}</em><div class="bt"><div class="b" data-h="${a.cons/mx*100}" style="background:linear-gradient(180deg,hsl(${hue},100%,58%),hsl(${hue},80%,22%));box-shadow:0 0 16px hsla(${hue},100%,50%,.35)"></div></div><span>${lab(a)}</span></div>`}).join('')}</div>
-   <div class="verdict">Sparsamster Monat: <b>${lab(best)}</b> mit <b>${nf(mn,1)} kWh/100 km</b>. Durstigster: <b>${lab(worst)}</b> mit <b>${nf(mx,1)}</b>. Das sind <b>+${nf((mx/mn-1)*100,0)} %</b>${c.ok?((mx-mn)/100*c.avg>=0.05?`, also etwa <b>${eur((mx-mn)/100*c.avg)}</b> mehr Strom pro 100 km`:', praktisch kein Kostenunterschied'):''}.<br><span style="color:var(--mute);font-size:12px">Jeder Balken ist der Verbrauch der Strecken, die in diesem Monat zu Ende gingen.</span></div>`;
+   <div class="verdict">Sparsamster Monat: <b>${lab(best)}</b> mit <b>${nf(mn,1)} kWh/100 km</b>. Durstigster: <b>${lab(worst)}</b> mit <b>${nf(mx,1)}</b>. Das sind <b>+${nf((mx/mn-1)*100,0)} %</b>${c.ok?((mx-mn)/100*c.avg>=0.05?`, also etwa <b>${eur((mx-mn)/100*c.avg)}</b> mehr Strom pro 100 km`:', praktisch kein Kostenunterschied'):''}.<br><span style="color:var(--mute);font-size:12px">Jeder Balken ist der Verbrauch der Strecken, die in diesem Monat zu Ende gingen, berechnet aus dem Akkustand vor und nach den Ladungen.</span></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#winter .b').forEach(b=>b.style.height=Math.max(+b.dataset.h,2)+'%')));
 }
 function persona(E){
@@ -1229,7 +1259,7 @@ function openAdd(id){
   if(id){
     const c=state.charges.find(x=>x.id===id);if(!c){editingId=null}
     else{$('#fDate').value=c.date;$('#fType').value=c.type;$('#fPlace').value=c.place;$('#fProv').value=c.provider||'';
-      $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||'';setPayer(c.payer||'')}
+      $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||'';setPayer(c.payer||'');const so=socOf(c);$('#fSocA').value=so&&so.a!==null?so.a:'';$('#fSocB').value=so&&so.b!==null?so.b:''}
   }
   if(!editingId){$('#fDate').value=nowLocal();setFree(false);let lp='';try{lp=localStorage.getItem(PAYER_KEY)||''}catch(e){}setPayer(PAYERS.includes(lp)?lp:'')}
   $('#fTitle').textContent=editingId?'Ladung bearbeiten':'Neue Ladung';
@@ -1442,6 +1472,7 @@ dAdd.addEventListener('dragover',e=>{if([...(e.dataTransfer&&e.dataTransfer.type
 dAdd.addEventListener('dragleave',e=>{if(e.target===dAdd||!dAdd.contains(e.relatedTarget))dAdd.classList.remove('drop')});
 dAdd.addEventListener('drop',e=>{e.preventDefault();dAdd.classList.remove('drop');const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f)scanFile(f)});
 $('#fOdo').addEventListener('input',function(){this.setCustomValidity('')});
+['#fSocA','#fSocB'].forEach(q=>$(q).addEventListener('input',()=>$('#fSocB').setCustomValidity('')));
 $('#fDate').addEventListener('input',()=>$('#fOdo').setCustomValidity(''));
 function odoProblem(date,odo,ignoreId){
   if(!(odo>0))return 'Bitte den Kilometerstand eintragen.';
@@ -1464,11 +1495,14 @@ $('#fAdd').onsubmit=e=>{
     toast(paySel==='*'?'Bitte eintragen, wer oder was bezahlt hat':'Bitte wählen, wer bezahlt hat');
     if(paySel==='*')setTimeout(()=>$('#fPayOther').focus({preventScroll:true}),300);return;
   }
+  const socA=pct($('#fSocA').value),socB=pct($('#fSocB').value);
+  if(socA!==null&&socB!==null&&!(socB>socA)){const o=$('#fSocB');o.setCustomValidity('Nachher muss größer sein als vorher');o.reportValidity();return}
   if(PAYERS.includes(payer))try{localStorage.setItem(PAYER_KEY,payer)}catch(e){}
   const beforeB=new Set(BADGES.filter(b=>b.t(calc(),state.charges)).map(b=>b.n));
   const entry={id:editingId||uid(),date:$('#fDate').value,place:$('#fPlace').value.trim()||'Unbekannt',provider:$('#fProv').value.trim(),type:$('#fType').value,
     kwh:parseFloat($('#fKwh').value)||0,cost:free?0:(parseFloat($('#fCost').value)||0),odo:odo||0,note:$('#fNote').value.trim(),updated:Date.now()};
   if(payer)entry.payer=payer;
+  if(socA!==null)entry.socFrom=socA;if(socB!==null)entry.socTo=socB;
   if(wasEdit)state.charges=state.charges.map(c=>c.id===editingId?entry:c);else state.charges.push(entry);
   newId=entry.id;save();dAdd.close();
   const c=calc(),nw=BADGES.filter(b=>b.t(c,state.charges)).find(b=>!beforeB.has(b.n));
@@ -1495,11 +1529,12 @@ $('#banner').addEventListener('click',e=>{if(e.target.id==='bDemoOff')exitDemo()
 /* ---------- Demo (nur Ansicht, nie gespeichert) ---------- */
 function enterDemo(){
   const P=[['Zuhause','Wallbox','Wallbox zu Hause',.32],['Lidl Zentrum','Lidl','Schnellladen (DC)',0],['EnBW Autobahn','EnBW','Schnellladen (DC)',.59],['Kaufland','Kaufland','Wechselstrom (AC)',0],['Raststätte Süd','Ionity','Schnellladen (DC)',.79],['Zuhause','Wallbox','Wallbox zu Hause',.32],['Aral pulse','Aral pulse','Schnellladen (DC)',.69],['Arbeit','50Five','Wechselstrom (AC)',.33]];
-  const ch=[];let odo=0;
+  const ch=[];let odo=0,soc=90;
   for(let i=0;i<16;i++){
-    const p=P[i%P.length],kwh=+(8+((i*7)%22)+(i%3)*.7).toFixed(1);odo+=Math.round(kwh/(.138+((i*3)%5)*.004));
+    const p=P[i%P.length],kwh=+(8+((i*7)%22)+(i%3)*.7).toFixed(1),km=Math.round(kwh/(.138+((i*3)%5)*.004));odo+=km;
+    const sa=Math.max(5,Math.round(soc-km*(.15+((i*3)%5)*.006)/.46)),sb=Math.min(100,sa+Math.round(kwh/.46));soc=sb;
     const d=new Date(Date.now()-(16-i)*5.4*864e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-    ch.push({id:'demo'+i,date:d.toISOString().slice(0,16),place:p[0],provider:p[1],type:p[2],kwh,cost:+(kwh*p[3]).toFixed(2),odo,note:'',payer:i===9?'Guthabenkarte':i%3===2?'Steffen':'Flo',updated:0});
+    ch.push({id:'demo'+i,date:d.toISOString().slice(0,16),place:p[0],provider:p[1],type:p[2],kwh,cost:+(kwh*p[3]).toFixed(2),odo,socFrom:sa,socTo:sb,note:'',payer:i===9?'Guthabenkarte':i%3===2?'Steffen':'Flo',updated:0});
   }
   demo=true;state={charges:ch,settings:{...DEFAULTS},deleted:{},settingsUpdated:0};render(true);
 }
