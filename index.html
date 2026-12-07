@@ -129,6 +129,7 @@ body.hyper .spin1{animation-duration:6s}body.hyper .spin2{animation-duration:3s}
 .seg button.on{background:var(--c,var(--lime));color:#000;border-color:var(--c,var(--lime));box-shadow:0 0 16px var(--c,var(--lime))}
 .seg.err{box-shadow:0 0 0 2px var(--orange),0 0 18px #ff7a1a88}
 #fPayOther{margin:-4px 0 10px}
+.sochint{margin:-4px 0 10px;padding:8px 11px;border-radius:12px;border:1px solid #ff7a1a66;background:#ff7a1a14;color:var(--orange);font:12px/1.45 ui-monospace,Menlo,monospace}
 
 /* ---------- Duell ---------- */
 .lane{position:relative;margin:12px 0 4px}
@@ -446,7 +447,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="log" id="log"></div>
   </section>
 
-  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.1</button> · <span id="verDate">07.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
+  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.2</button> · <span id="verDate">07.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
 </main>
 
 <button class="fab disp" id="fab" aria-label="Ladung loggen">
@@ -488,6 +489,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
       <label>Akku vorher in %<input type="number" id="fSocA" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 30"></label>
       <label>Akku nachher in %<input type="number" id="fSocB" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 80"></label>
     </div>
+    <div class="sochint" id="fSocHint" hidden></div>
     <div id="fPayBox">
       <span class="lbl" id="fPayLbl">Bezahlt von</span>
       <div class="seg" id="fPaySeg" role="radiogroup" aria-labelledby="fPayLbl">
@@ -640,6 +642,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
    Dritte Zahl: kleine Ergänzungen und Korrekturen.
    Der Kopf zeigt nur die ersten zwei Stellen, die Fußzeile die volle Nummer mit Datum. */
 const CHANGELOG=[
+ ['2.6.2','07.12.2026','Akku vorher und nachher sind beim Erfassen einer neuen Ladung Pflicht, damit keine Lücken im Verbrauch entstehen. Ältere Ladungen lassen sich weiter ohne speichern. Hinweis bei möglichem Zahlendreher, wenn der Akku vor der Ladung voller ist als nach der Ladung davor'],
  ['2.6.1','07.12.2026','Verbrauch pro Ladung korrigiert: Bisher wurden die kWh der Ladung durch die Kilometer seit der letzten Ladung geteilt, das ergab nach Teilladungen Werte wie 320 kWh/100 km. Jetzt zählt, wie viel Akku zwischen zwei Ladungen verbraucht wurde. Neue Felder „Akku vorher/nachher in %“, ältere Angaben wie „von 54% auf 97%“ in der Notiz werden erkannt. Gilt auch für Gesamtverbrauch, Winter-Malus und Hall of Fame'],
  ['2.6.0','02.12.2026','Wer zahlt? Beim Erfassen wählst du, ob Flo oder Steffen bezahlt hat, oder trägst etwas anderes ein, etwa eine Guthabenkarte. Unter dem Reaktor zeigt eine Übersicht, wer wie viel bezahlt hat, gesamt, im Jahr oder im Monat, mit Ausgleich bei halbe-halbe. Zahler auch im Ladeverlauf, in der CSV-Datei und als Reaktor-Einheit'],
  ['2.5.0','27.11.2026','Screenshot auslesen: Datum, kWh, Kosten, Ladeart, Anbieter, Ort und Ladedauer werden aus einem Screenshot der Lade-App übernommen. Die Texterkennung läuft nur auf dem Gerät. Am PC auch per Einfügen oder Hineinziehen'],
@@ -1262,6 +1265,7 @@ function openAdd(id){
       $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||'';setPayer(c.payer||'');const so=socOf(c);$('#fSocA').value=so&&so.a!==null?so.a:'';$('#fSocB').value=so&&so.b!==null?so.b:''}
   }
   if(!editingId){$('#fDate').value=nowLocal();setFree(false);let lp='';try{lp=localStorage.getItem(PAYER_KEY)||''}catch(e){}setPayer(PAYERS.includes(lp)?lp:'')}
+  ['#fSocA','#fSocB'].forEach(q=>{$(q).required=!editingId;$(q).setCustomValidity('')});socHint();
   $('#fTitle').textContent=editingId?'Ladung bearbeiten':'Neue Ladung';
   $('#fSubmit').textContent=editingId?'⚡ Änderungen speichern':'⚡ Speichern';
   prev();tick();dAdd.showModal();
@@ -1455,9 +1459,10 @@ function scanFill(r){
   prev();
   if(!got.length){scanSt('<b>Keine Ladedaten gefunden.</b> Am besten die Zusammenfassung aus der Lade-App nehmen, auf der kWh und Betrag stehen.','err');return}
   const price=r.kwh>0&&r.cost>0?` · ${nf(r.cost/r.kwh*100,1)} ct/kWh`:'';
-  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand${r.cost>0?(paySel?' und Zahler ('+esc(payerValue()||'Andere')+')':' und wer bezahlt hat'):''} bitte selbst ${r.cost>0&&paySel?'prüfen':'eintragen'}.`);
+  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand, Akku vorher/nachher${r.cost>0?(paySel?' und Zahler ('+esc(payerValue()||'Andere')+')':' und wer bezahlt hat'):''} bitte selbst ${r.cost>0&&paySel?'prüfen':'eintragen'}.`);
   tick();
-  if(!$('#fOdo').value){const o=$('#fOdo');o.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>o.focus({preventScroll:true}),350)}
+  const need=['#fOdo','#fSocA','#fSocB'].map(q=>$(q)).find(x=>!x.value);
+  if(need){const o=need;o.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>o.focus({preventScroll:true}),350)}
 }
 $('#scanBtn').onclick=()=>{actx();$('#scanIn').click()};
 $('#scanIn').onchange=e=>scanFile(e.target.files[0]);
@@ -1472,8 +1477,17 @@ dAdd.addEventListener('dragover',e=>{if([...(e.dataTransfer&&e.dataTransfer.type
 dAdd.addEventListener('dragleave',e=>{if(e.target===dAdd||!dAdd.contains(e.relatedTarget))dAdd.classList.remove('drop')});
 dAdd.addEventListener('drop',e=>{e.preventDefault();dAdd.classList.remove('drop');const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f)scanFile(f)});
 $('#fOdo').addEventListener('input',function(){this.setCustomValidity('')});
-['#fSocA','#fSocB'].forEach(q=>$(q).addEventListener('input',()=>$('#fSocB').setCustomValidity('')));
-$('#fDate').addEventListener('input',()=>$('#fOdo').setCustomValidity(''));
+['#fSocA','#fSocB'].forEach(q=>$(q).addEventListener('input',()=>{$('#fSocB').setCustomValidity('');socHint()}));
+/* Hinweis, wenn der Akku vor dieser Ladung voller ist als nach der Ladung davor (meist ein Zahlendreher) */
+function socHint(){
+  const el=$('#fSocHint'),a=pct($('#fSocA').value),d=$('#fDate').value;el.hidden=true;
+  if(a===null||!d)return;
+  const pv=state.charges.filter(c=>c.id!==editingId&&c.date<d).sort((x,y)=>x.date<y.date?1:-1)[0],o=pv&&socOf(pv);
+  if(!o||o.b===null||!(a>o.b))return;
+  el.innerHTML=`⚠️ Nach der Ladung davor (${esc(pv.place)}${dtShort(pv)?', '+dtShort(pv):''}) stand der Akku bei <b>${nf(o.b,0)} %</b>. Vorher ${nf(a,0)} % wäre mehr – Zahlendreher? Speichern geht trotzdem.`;
+  el.hidden=false;
+}
+$('#fDate').addEventListener('input',()=>{$('#fOdo').setCustomValidity('');socHint()});
 function odoProblem(date,odo,ignoreId){
   if(!(odo>0))return 'Bitte den Kilometerstand eintragen.';
   let prevC=null,nextC=null;
