@@ -51,7 +51,7 @@
 {"id":"on5680273926","lat":54.32044,"lon":13.045069,"src":"o","tags":{"capacity":"3","osm":"2021-12"}},
 {"id":"on5859667498","lat":54.312015,"lon":13.097718,"src":"o","tags":{"capacity":"1","fee":"yes","name":"New Motion","opening_hours":"24/7","operator":"Shell Recharge Solutions","osm":"2022-09","socket:type2":"1"}},
 {"id":"on5859736455","lat":54.562088,"lon":13.625274,"src":"o","tags":{"capacity":"1","fee":"yes","name":"Ladesäule","opening_hours":"24/7","operator":"Nationalparkzentrum Königsstuhl","osm":"2023-04","socket:schuko":"1"}},
-{"id":"on5987080119","lat":54.089726,"lon":13.434637,"src":"o","tags":{"access":"permissive","capacity":"2","operator":"Drive CarSharing","osm":"2021-09","socket:type2":"2"}},
+{"id":"on5987080119","lat":54.089726,"lon":13.434637,"src":"o","tags":{"access":"permissive","capacity":"2","operator":"Drive CarSharing","osm":"2026-12","socket:type2":"2"}},
 {"id":"on6111070673","lat":54.380315,"lon":13.695074,"src":"o","tags":{"access":"customers","name":"Tesla Destination Charger","operator":"Tesla, Inc.","osm":"2022-09","socket:type2":"1","socket:type2:output":"22 kW"}},
 {"id":"on6521763711","lat":54.05286,"lon":13.780102,"src":"o","tags":{"capacity":"2","fee":"yes","opening_hours":"24/7","operator":"Energie Vorpommern GmbH","osm":"2021-10","socket:type2":"2"}},
 {"id":"on6653874076","lat":54.342284,"lon":13.745398,"src":"o","tags":{"access":"customers","capacity":"2","fee":"no","opening_hours":"24/7","operator":"Hanseatic Rügen","osm":"2020-09","socket:type2":"2","socket:type2:output":"22 kW"}},
