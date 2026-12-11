@@ -29,7 +29,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"SF Pro R
 [hidden]{display:none!important}
 
 /* ---------- Hintergrund ---------- */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 .aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#0d1a0a 0%,#06080a 60%)}
 .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
 .aurora i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:radial-gradient(circle,#4cff00,transparent 65%)}
@@ -312,13 +311,21 @@ details[open]>summary{margin-bottom:10px}
 
 /* ---------- Blitz ---------- */
 .bolt{position:fixed;inset:0;z-index:70;display:none;place-items:center;pointer-events:none}
-.bolt.go{display:grid;animation:flash .9s ease-out forwards}
-.bolt svg{width:min(70vw,420px);filter:drop-shadow(0 0 40px var(--lime)) drop-shadow(0 0 120px var(--lime));animation:zoom .9s cubic-bezier(.1,.9,.2,1) forwards}
-.bolt .msg{position:absolute;bottom:22%;font-size:clamp(28px,9vw,56px);color:#fff;text-shadow:0 0 30px var(--lime);text-align:center;padding:0 20px}
-@keyframes flash{0%{background:#fff}12%{background:#b6ff0066}100%{background:transparent;opacity:0}}
-@keyframes zoom{0%{transform:scale(.2) rotate(-12deg);opacity:0}25%{transform:scale(1.05) rotate(2deg);opacity:1}100%{transform:scale(1.5);opacity:0}}
-body.shake main{animation:shake .5s}
-@keyframes shake{20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(3px,-1px)}}
+.bolt.go{display:grid}
+.bolt svg,.bolt .glow,.bolt .msg{opacity:0;will-change:transform,opacity;backface-visibility:hidden}
+.bolt svg{position:relative;width:min(56vw,340px)}
+.bolt .glow{position:absolute;width:min(130vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b6ff0099 0,#b6ff0033 30%,#27f0ff14 50%,transparent 68%)}
+.bolt .msg{position:absolute;bottom:22%;font-size:clamp(28px,9vw,56px);color:#fff;text-shadow:0 0 18px var(--lime),0 0 40px #b6ff0088;text-align:center;padding:0 20px}
+/* Strom-Effekte (seit 2.6.3): nur transform und opacity, damit das iPhone sie flüssig auf der Grafikkarte abspielt */
+.fxl{position:fixed;left:0;top:0;pointer-events:none;z-index:71;will-change:transform,opacity;backface-visibility:hidden}
+.spark{width:24px;height:24px;margin:-12px 0 0 -12px}
+.spark svg{display:block;width:100%;height:100%}
+.ring{width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:2px solid #d8ff4d;box-shadow:0 0 18px #b6ff00,inset 0 0 18px #b6ff00}
+.zapbolt{position:fixed;inset:0;pointer-events:none;z-index:69;opacity:0;will-change:opacity}
+.zapbolt svg{display:block}
+#flashL,#edgeL{position:fixed;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+#flashL{z-index:68;background:radial-gradient(circle at 50% 44%,#fff 0,#f4ffd6 35%,#b6ff0055 75%)}
+#edgeL{z-index:68;box-shadow:inset 0 0 50px 8px #b6ff00bb,inset 0 0 140px 30px #27f0ff44}
 
 /* ---------- Hyper / Rainbow ---------- */
 body.hyper .floor{animation-duration:.5s}
@@ -343,9 +350,10 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
 <div class="aurora"><i></i><i></i><i></i></div>
 <div class="floorbox"><div class="floor"></div></div>
 <div class="scan"></div>
-<canvas id="fx"></canvas>
+<div id="flashL"></div><div id="edgeL"></div>
 
 <div class="bolt" id="bolt">
+  <div class="glow"></div>
   <svg viewBox="0 0 64 64"><path d="M37 2 12 37h15l-5 25 30-38H36z" fill="#b6ff00" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
   <div class="msg disp" id="boltMsg">Geladen!</div>
 </div>
@@ -447,7 +455,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="log" id="log"></div>
   </section>
 
-  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.2</button> · <span id="verDate">07.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
+  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.3</button> · <span id="verDate">11.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
 </main>
 
 <button class="fab disp" id="fab" aria-label="Ladung loggen">
@@ -642,6 +650,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
    Dritte Zahl: kleine Ergänzungen und Korrekturen.
    Der Kopf zeigt nur die ersten zwei Stellen, die Fußzeile die volle Nummer mit Datum. */
 const CHANGELOG=[
+ ['2.6.3','11.12.2026','Strom statt Konfetti: Beim Speichern schlagen Blitze ein, kleine Blitze sprühen aus der Mitte, dazu Schockwelle und Leuchten am Rand. Alle Effekte laufen jetzt auf der Grafikkarte und ruckeln nicht mehr, auch bei Trophäen und Wrapped'],
  ['2.6.2','07.12.2026','Akku vorher und nachher sind beim Erfassen einer neuen Ladung Pflicht, damit keine Lücken im Verbrauch entstehen. Ältere Ladungen lassen sich weiter ohne speichern. Hinweis bei möglichem Zahlendreher, wenn der Akku vor der Ladung voller ist als nach der Ladung davor'],
  ['2.6.1','07.12.2026','Verbrauch pro Ladung korrigiert: Bisher wurden die kWh der Ladung durch die Kilometer seit der letzten Ladung geteilt, das ergab nach Teilladungen Werte wie 320 kWh/100 km. Jetzt zählt, wie viel Akku zwischen zwei Ladungen verbraucht wurde. Neue Felder „Akku vorher/nachher in %“, ältere Angaben wie „von 54% auf 97%“ in der Notiz werden erkannt. Gilt auch für Gesamtverbrauch, Winter-Malus und Hall of Fame'],
  ['2.6.0','02.12.2026','Wer zahlt? Beim Erfassen wählst du, ob Flo oder Steffen bezahlt hat, oder trägst etwas anderes ein, etwa eine Guthabenkarte. Unter dem Reaktor zeigt eine Übersicht, wer wie viel bezahlt hat, gesamt, im Jahr oder im Monat, mit Ausgleich bei halbe-halbe. Zahler auch im Ladeverlauf, in der CSV-Datei und als Reaktor-Einheit'],
@@ -1074,25 +1083,59 @@ function tick(){
   if(!soundOn)return;const a=actx();if(!a)return;
   try{const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=880;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}catch(e){}
 }
-const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
-function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
-addEventListener('resize',fit);fit();
-function burst(x,y,n=140){
-  const cols=['#b6ff00','#7dff3a','#27f0ff','#ff3df2','#ffffff','#ff7a1a'];
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*10;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,d:.012+Math.random()*.014,r:2+Math.random()*4,c:cols[i%cols.length],sq:Math.random()<.4})}
-  if(!raf)loop();
+/* Strom-Effekte (seit 2.6.3). Statt Konfetti auf einer Canvas: einzelne Elemente, die nur mit transform/opacity
+   über die Web Animations API bewegt werden. Das rechnet das iPhone auf der Grafikkarte, auch während die Seite neu aufbaut. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function fxEl(cls,html){const e=document.createElement('div');e.className='fxl '+cls;if(html)e.innerHTML=html;document.body.appendChild(e);return e}
+const MINI_BOLT=c=>`<svg viewBox="0 0 24 24"><path d="M14 1 4 14h7l-2 9 11-14h-7z" fill="${c}" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>`;
+// kleine Blitze, die aus einem Punkt sprühen (auch für Trophäen und Wrapped)
+function burst(x,y,n=40){
+  if(document.querySelectorAll('.spark').length>90)return;
+  n=Math.round(Math.min(n,48)*(RM.matches?.25:1));
+  const cols=['#b6ff00','#d8ff4d','#27f0ff','#ffffff','#7dff3a'],R=Math.min(innerWidth,innerHeight);
+  for(let i=0;i<n;i++){
+    const e=fxEl('spark',MINI_BOLT(cols[i%cols.length])),a=Math.random()*Math.PI*2,d=R*(.18+Math.random()*.32),
+      s=.55+Math.random()*1,r0=(Math.random()-.5)*50,r1=r0+(Math.random()-.5)*200,dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+    e.animate([
+      {transform:`translate3d(${x}px,${y}px,0) rotate(${r0}deg) scale(.2)`,opacity:1},
+      {transform:`translate3d(${x+dx*.75}px,${y+dy*.75}px,0) rotate(${(r0+r1)/2}deg) scale(${s})`,opacity:1,offset:.45},
+      {transform:`translate3d(${x+dx*.9}px,${y+dy*.9+12}px,0) rotate(${r1*.9}deg) scale(${s*.9})`,opacity:.35,offset:.62},
+      {transform:`translate3d(${x+dx*.95}px,${y+dy*.95+22}px,0) rotate(${r1*.95}deg) scale(${s*.8})`,opacity:.9,offset:.72},
+      {transform:`translate3d(${x+dx}px,${y+dy+40}px,0) rotate(${r1}deg) scale(${s*.5})`,opacity:0}
+    ],{duration:700+Math.random()*500,delay:Math.random()*80,easing:'cubic-bezier(.12,.8,.3,1)',fill:'backwards'}).onfinish=()=>e.remove();
+  }
 }
-function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);const k=devicePixelRatio;P=P.filter(p=>p.l>0);
-  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.985;p.l-=p.d;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12*k;
-    if(p.sq)cx.fillRect(p.x*k,p.y*k,p.r*k*1.6,p.r*k*.6);else{cx.beginPath();cx.arc(p.x*k,p.y*k,p.r*k,0,7);cx.fill()}});
-  cx.globalAlpha=1;raf=P.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+// gezackter Blitz per Mittelpunkt-Verschiebung
+function boltPts(x1,y1,x2,y2,rough,steps){
+  let P=[[x1,y1],[x2,y2]];
+  for(let it=0;it<steps;it++){const N=[P[0]];for(let i=1;i<P.length;i++){const[ax,ay]=P[i-1],[bx,by]=P[i],L=Math.hypot(bx-ax,by-ay)||1,o=(Math.random()-.5)*L*rough;N.push([(ax+bx)/2-(by-ay)/L*o,(ay+by)/2+(bx-ax)/L*o],P[i])}P=N}
+  return P;
+}
+const ptsD=P=>'M'+P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+function strike(tx,ty,delay){
+  const W=innerWidth,H=innerHeight,M=boltPts(tx+(Math.random()-.5)*W*.8,-30,tx+(Math.random()-.5)*30,ty,.42,6);let br='';
+  for(let b=0;b<2;b++){const k=10+Math.floor(Math.random()*(M.length-26)),[sx,sy]=M[k],ang=Math.atan2(ty-sy,tx-sx)+(b?1:-1)*(.5+Math.random()*.6),L=50+Math.random()*110;br+=ptsD(boltPts(sx,sy,sx+Math.cos(ang)*L,sy+Math.sin(ang)*L,.5,4))}
+  const m=ptsD(M),e=document.createElement('div');e.className='zapbolt';
+  e.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${m}${br}" stroke="#b6ff00" stroke-opacity=".22" stroke-width="16"/><path d="${m}${br}" stroke="#b6ff00" stroke-width="4"/><path d="${m}" stroke="#27f0ff" stroke-opacity=".5" stroke-width="7"/><path d="${m}" stroke="#fff" stroke-width="1.8"/></g></svg>`;
+  document.body.appendChild(e);
+  e.animate([{opacity:0},{opacity:1,offset:.06},{opacity:.12,offset:.2},{opacity:1,offset:.3},{opacity:.35,offset:.48},{opacity:.85,offset:.58},{opacity:0}],{duration:560,delay,easing:'linear',fill:'backwards'}).onfinish=()=>e.remove();
 }
 function megaFx(msg){
-  zap();const b=$('#bolt');$('#boltMsg').textContent=msg;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');
-  setTimeout(()=>b.classList.remove('go'),950);
-  document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);
-  const w=innerWidth,h=innerHeight;burst(w/2,h/2,200);setTimeout(()=>burst(w*.2,h*.4,80),150);setTimeout(()=>burst(w*.8,h*.4,80),260);
+  zap();const rm=RM.matches,W=innerWidth,H=innerHeight,x=W/2,y=H*.44,b=$('#bolt');
+  $('#boltMsg').textContent=msg;b.classList.add('go');
+  const A=[
+    $('#bolt svg').animate([{transform:'scale(.2) rotate(-14deg)',opacity:0,easing:'cubic-bezier(.2,.8,.2,1)'},{transform:'scale(1.1) rotate(3deg)',opacity:1,offset:.2},{transform:'scale(.97) rotate(-1deg)',opacity:1,offset:.32},{transform:'scale(1) rotate(0)',opacity:1,offset:.62},{transform:'scale(1.3)',opacity:0}],{duration:rm?700:1150,easing:'linear'}),
+    $('#bolt .glow').animate([{transform:'scale(.3)',opacity:0,easing:'ease-out'},{transform:'scale(1)',opacity:1,offset:.18},{transform:'scale(1.04)',opacity:.55,offset:.3},{transform:'scale(1.06)',opacity:.9,offset:.42},{transform:'scale(1.35)',opacity:0}],{duration:rm?700:1150,easing:'linear'}),
+    $('#boltMsg').animate([{transform:'translateY(18px) scale(.9)',opacity:0,easing:'ease-out'},{transform:'none',opacity:1,offset:.2},{transform:'translateX(-6px)',offset:.27},{transform:'translateX(5px)',offset:.34},{transform:'translateX(-3px)',offset:.41},{transform:'none',opacity:1,offset:.76},{transform:'translateY(-10px)',opacity:0}],{duration:rm?900:1400,easing:'linear'})
+  ];
+  Promise.all(A.map(a=>a.finished)).then(()=>b.classList.remove('go'),()=>b.classList.remove('go'));
+  $('#flashL').animate([{opacity:rm?.25:.75},{opacity:.15,offset:.25},{opacity:rm?0:.35,offset:.4},{opacity:0}],{duration:rm?250:520,easing:'linear'});
+  if(!rm){
+    $('#edgeL').animate([{opacity:0},{opacity:1,offset:.08},{opacity:.25,offset:.2},{opacity:.9,offset:.32},{opacity:.4,offset:.6},{opacity:0}],{duration:1300,easing:'linear'});
+    strike(x-W*.12,y,0);strike(x+W*.12,y,120);strike(x,y,260);
+    for(let i=0;i<2;i++){const r=fxEl('ring');r.animate([{transform:`translate3d(${x}px,${y}px,0) scale(.1)`,opacity:1},{transform:`translate3d(${x}px,${y}px,0) scale(${(Math.max(W,H)/300*1.3).toFixed(2)})`,opacity:0}],{duration:850,delay:60+i*200,easing:'cubic-bezier(.1,.7,.3,1)',fill:'backwards'}).onfinish=()=>r.remove()}
+    burst(x,y,34);setTimeout(()=>burst(W*.2,H*.36,12),200);setTimeout(()=>burst(W*.8,H*.36,12),320);
+  }
   try{navigator.vibrate&&navigator.vibrate([40,30,90])}catch(e){}
 }
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2800)}
