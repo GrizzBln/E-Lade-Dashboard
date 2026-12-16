@@ -5,6 +5,7 @@
 {"id":"on10657572649","lat":53.565443,"lon":11.36403,"src":"o","tags":{"name":"EDEKA Ladestation","osm":"2023-02"}},
 {"id":"on10707530422","lat":53.842683,"lon":11.996725,"src":"o","tags":{"osm":"2023-03"}},
 {"id":"on10990280751","lat":53.325564,"lon":11.504496,"src":"o","tags":{"capacity":"2","check_date":"2020_10_31","operator":"Stadtwerke Ludwigslust-Grabow","osm":"2023-06"}},
+{"id":"on11735454480","lat":53.6308,"lon":11.407541,"src":"o","tags":{"capacity":"2","osm":"2026-12","socket:type2":"2","socket:type2:output":"11 kW"}},
 {"id":"on11932490872","lat":53.729634,"lon":11.407309,"src":"o","tags":{"osm":"2024-05"}},
 {"id":"on12135693026","lat":53.600082,"lon":11.487729,"src":"o","tags":{"capacity":"2","operator":"ecotap.nl","osm":"2024-08","socket:type2":"2"}},
 {"id":"on12166113001","lat":53.665847,"lon":11.492599,"src":"o","tags":{"name":"Parkplatz am Netto, Leezen","operator":"Vattenfall","osm":"2026-06"}},

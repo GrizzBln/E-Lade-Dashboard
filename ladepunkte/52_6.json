@@ -8,6 +8,7 @@
 {"id":"on12754395967","lat":52.072603,"lon":6.995044,"src":"o","tags":{"capacity":"2","fee":"yes","opening_hours":"24/7","operator":"Knubel GmbH & Co. KG","osm":"2025-04","socket:type2":"1","socket:type2:output":"11 kW","socket:type2_combo":"1","socket:type2_combo:output":"22 kW"}},
 {"id":"on12983547251","lat":52.036617,"lon":6.833066,"src":"o","tags":{"capacity":"3","fee":"yes","name":"K + K Markt Vreden","operator":"Ebik-Ladestation","osm":"2025-07"}},
 {"id":"on13114468194","lat":52.054327,"lon":6.687289,"src":"o","tags":{"osm":"2025-09"}},
+{"id":"on14472702065","lat":52.625034,"lon":6.756909,"src":"o","tags":{"osm":"2026-12"}},
 {"id":"on7347148916","lat":52.206543,"lon":6.97264,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"Allego","osm":"2022-08","socket:type2":"2","socket:type2:output":"22 kW"}},
 {"id":"on7985345384","lat":52.017259,"lon":6.795703,"src":"o","tags":{"access":"customers","capacity":"2","fee":"no","operator":"Laudert GmbH & Co. KG","osm":"2021-07"}},
 {"id":"on9717717190","lat":52.074725,"lon":6.996378,"src":"o","tags":{"capacity":"2","fee":"yes","opening_hours":"24/7","operator":"EnBW mobility+ AG und Co.KG","osm":"2025-12","socket:chademo":"1","socket:chademo:output":"50 kW","socket:type2_cable":"1","socket:type2_cable:output":"43 kW","socket:type2_combo":"1","socket:type2_combo:output":"50 kW"}},

@@ -33,6 +33,8 @@
 {"id":"on14338657569","lat":53.41051,"lon":7.45229,"src":"o","tags":{"osm":"2026-11"}},
 {"id":"on14374213915","lat":53.690594,"lon":7.684306,"src":"o","tags":{"operator":"DKV","osm":"2026-11","socket:type2":"2"}},
 {"id":"on14409439637","lat":53.407494,"lon":7.439157,"src":"o","tags":{"operator":"RoboCharge","osm":"2026-11","socket:type2":"4"}},
+{"id":"on14480623571","lat":53.348825,"lon":7.183333,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"Score","osm":"2026-12"}},
+{"id":"on14480623572","lat":53.348884,"lon":7.183308,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"Score","osm":"2026-12"}},
 {"id":"on4461688087","lat":53.077739,"lon":7.394101,"src":"o","tags":{"capacity":"2","fee":"yes","opening_hours":"24/7","operator":"EWE Go GmbH","osm":"2026-10","socket:type2":"2","socket:type2:output":"22 kW"}},
 {"id":"on4753536754","lat":53.046746,"lon":7.511735,"src":"o","tags":{"operator":"ATP","osm":"2017-03"}},
 {"id":"on4753536755","lat":53.04672,"lon":7.5118,"src":"o","tags":{"osm":"2017-03"}},
