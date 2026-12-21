@@ -1,4 +1,4 @@
-{"t": "2026-12-15"}
+{"t": "2026-12-21"}
 {"city":"Winterberg","cost":"","date":"2018-02-09","id":"c100012","lat":51.161427,"lon":8.484064,"name":"Neuastenberger Straße","ok":true,"plz":"59955","sock":{"type2":[1,11.0]},"street":"Neuastenberger Straße 15"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100023","lat":48.28611,"lon":10.64963,"name":"E-Bike Station Naturfreibad","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Schmutterweg 6"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100024","lat":48.290955,"lon":10.657497,"name":"E-Bike Station Gasthof Traube","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Augsburger Straße 6"}
@@ -17409,9 +17409,9 @@
 {"city":"Stuhr","cost":"","date":"2026-09-20","id":"c509237","lat":52.993737,"lon":8.76874,"name":"Etelser Käsewerk / Delmenhorster Straße","ok":true,"plz":"28816","sock":{"type2":[5,22.0]},"street":"Delmenhorster Str. 22"}
 {"city":"Freiburg","cost":"","date":"2026-09-26","id":"c509274","lat":47.991751,"lon":7.789347,"name":"Aral pulse","ok":true,"plz":"79111","sock":{"type2_combo":[8,300.0]},"street":"Bötzinger Str. 19"}
 {"city":"Weyhe","cost":"","date":"2026-09-19","id":"c509421","lat":52.98376,"lon":8.835404,"name":"Gemeinde Weyhe, Rathaus","ok":true,"plz":"28844","sock":{"type2_combo":[1,22.0]},"street":"Ratausplatz 1"}
-{"city":"Isny im Allgäu","cost":"","date":"2026-12-15","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
-{"city":"Waxweiler","cost":"","date":"2026-12-15","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
-{"city":"Blankenheim","cost":"","date":"2026-12-15","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
+{"city":"Isny im Allgäu","cost":"","date":"2026-12-21","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
+{"city":"Waxweiler","cost":"","date":"2026-12-21","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
+{"city":"Blankenheim","cost":"","date":"2026-12-21","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
 {"city":"Rüdenhausen","cost":"","date":"2026-09-24","id":"c510293","lat":49.770109,"lon":10.339823,"name":"mblty Rüdenhausen Truck","ok":true,"plz":"97355","sock":{"type2_combo":[3,400.0]},"street":"Marktstraße 37"}
 {"city":"Schnelldorf","cost":"","date":"2026-09-24","id":"c510294","lat":49.171794,"lon":10.240023,"name":"mblty Schnelldorf Truck","ok":true,"plz":"91625","sock":{"type2_combo":[3,340.0]},"street":"Rudolf-Diesel-Straße 1"}
 {"city":"Niederaula","cost":"","date":"2026-09-24","id":"c510295","lat":50.778125,"lon":9.588028,"name":"mblty Niederaula Truck","ok":true,"plz":"36272","sock":{"type2_combo":[2,340.0]},"street":"Jossastraße"}
@@ -17421,9 +17421,9 @@
 {"city":"Olpenitz","cost":"","date":"2026-10-07","id":"c511104","lat":54.658771,"lon":10.030781,"name":"ORO Ladepunkt","ok":true,"plz":"24376","sock":{},"street":"Strandpromenade"}
 {"city":"Kappeln","cost":"","date":"2026-10-07","id":"c511105","lat":54.665914,"lon":9.932608,"name":"Penny","ok":true,"plz":"24376","sock":{},"street":"Ziegeleiweg"}
 {"city":"Hannover","cost":"0","date":"2015-07-22","id":"c51113","lat":52.380399,"lon":9.681115,"name":"Rollercenter Steinfeld","ok":true,"plz":"30453","sock":{"schuko":[5,3.7]},"street":"Wunstorfer Straße 109"}
-{"city":"Konstanz","cost":"","date":"2026-12-15","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
-{"city":"Singen","cost":"","date":"2026-12-15","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
-{"city":"Reutlingen","cost":"","date":"2026-12-15","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
+{"city":"Konstanz","cost":"","date":"2026-12-21","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
+{"city":"Singen","cost":"","date":"2026-12-21","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
+{"city":"Reutlingen","cost":"","date":"2026-12-21","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
 {"city":"Dransfeld","cost":"","date":"2015-07-23","id":"c51157","lat":51.502348,"lon":9.760678,"name":"Gerlandstraße","ok":true,"plz":"37127","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Gerlandstraße 22"}
 {"city":"Adelebsen","cost":"","date":"2015-07-23","id":"c51158","lat":51.581472,"lon":9.75585,"name":"Rathaus","ok":true,"plz":"37139","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Angerstraße 2"}
 {"city":"Vaterstetten","cost":"","date":"2026-10-13","id":"c511584","lat":48.14498,"lon":11.790812,"name":"IONITY Parsdorf","ok":true,"plz":"85599","sock":{"type2_combo":[24,400.0]},"street":"Von-Myra-Straße 6"}
@@ -17587,6 +17587,7 @@
 {"city":"Berlin","cost":"0.59 €/kWh","date":"2026-11-30","id":"c515801","lat":52.527401,"lon":13.662951,"name":"LEAP24 Charging Station - Oberlandstraße","ok":true,"plz":"15366","sock":{"type2_combo":[2,200.0]},"street":"Oberlandstraße 54"}
 {"city":"Wülfrath","cost":"","date":"2026-12-11","id":"c516834","lat":51.282719,"lon":7.029978,"name":"Parkplatz Zur Loev 2","ok":true,"plz":"42489","sock":{"type2":[2,22.0]},"street":"Zur Loev 2"}
 {"city":"Gummersbach","cost":"","date":"2026-12-13","id":"c517011","lat":51.003203,"lon":7.574188,"name":"Am alten Bahnhof","ok":true,"plz":"51645","sock":{},"street":"Am alten Bahnhof"}
+{"city":"Hohn","cost":"Kostenpflichtiges Laden. Aktuelle Ladepreise werden vor Ladebeginn über den QR-Code angeze","date":"2026-12-17","id":"c517524","lat":54.295134,"lon":9.501984,"name":"Ladestation Tischlermeister Michael Storm","ok":true,"plz":"24806","sock":{"type2":[2,22.0]},"street":"Hohe Straße 15"}
 {"city":"Lehrte","cost":"Free","date":"2016-02-07","id":"c52170","lat":52.374459,"lon":9.984672,"name":"Baumarkt Obi","ok":true,"plz":"31275","sock":{"schuko":[2,3.7]},"street":"Germaniastraße 18"}
 {"city":"Wathlingen","cost":"0","date":"2015-08-23","id":"c52179","lat":52.536339,"lon":10.149829,"name":"Ladepunkt Wathlingen","ok":true,"plz":"29339","sock":{"schuko":[2,3.7],"type2":[1,22.0]},"street":"Am Bahnhof 1"}
 {"city":"Darmstadt","cost":"","date":"2019-10-15","id":"c52180","lat":49.888622,"lon":8.658432,"name":"BMW Niederlassung in Darmstadt","ok":true,"plz":"64289","sock":{"type2":[1,22.0],"type2_combo":[1,50.0]},"street":"Marburgerstraße 22"}
@@ -20009,7 +20010,6 @@
 {"city":"Ulm","cost":"","date":"2016-06-12","id":"c68590","lat":48.425986,"lon":9.952248,"name":"Staudingerstraße","ok":true,"plz":"89081","sock":{"schuko":[2,3.7],"type2":[2,11.0]},"street":"Staudingerstr. 1"}
 {"city":"Kaufbeuren","cost":"","date":"2016-06-12","id":"c68591","lat":47.90056,"lon":10.64122,"name":"Renault Autohaus Gajic","ok":true,"plz":"87600","sock":{"schuko":[1,3.7],"type2":[12,11.0]},"street":"Sudentenstraße 18"}
 {"city":"Dornstadt","cost":"","date":"2016-06-12","id":"c68592","lat":48.468222,"lon":9.941056,"name":"Hallenbad","ok":true,"plz":"89160","sock":{"schuko":[2,3.7],"type2":[2,11.0]},"street":"Tomerdinger Straße 17"}
-{"city":"Rottendorf","cost":"","date":"2022-10-16","id":"c68593","lat":49.78816,"lon":10.02215,"name":"Ladestation Strobl","ok":true,"plz":"97228","sock":{"schuko":[1,3.7],"type2":[12,11.0]},"street":"Vorderer Talweg 31"}
 {"city":"Ulm","cost":"","date":"2016-06-12","id":"c68594","lat":48.38154,"lon":9.89643,"name":"Parkplatz","ok":true,"plz":"89081","sock":{"schuko":[2,3.7],"type2":[1,11.0]},"street":"Waldstraße 30"}
 {"city":"Ulm","cost":"","date":"2016-06-12","id":"c68595","lat":48.352181,"lon":9.895642,"name":"Rathaus","ok":true,"plz":"89079","sock":{"schuko":[2,3.7],"type2":[1,11.0]},"street":"Wasenweg"}
 {"city":"Ulm","cost":"","date":"2016-06-12","id":"c68596","lat":48.407614,"lon":9.955769,"name":"Parkplatz","ok":true,"plz":"89075","sock":{"schuko":[2,3.7],"type2":[21,11.0]},"street":"Weinbergweg 95"}
