@@ -21,6 +21,8 @@
 {"id":"on14203668086","lat":50.956846,"lon":13.354041,"src":"o","tags":{"capacity":"4","osm":"2026-09"}},
 {"id":"on14420411838","lat":50.911478,"lon":13.35718,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"InCharge","osm":"2026-11","socket:type2_combo":"2"}},
 {"id":"on14420413536","lat":50.911504,"lon":13.357133,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"Incharge","osm":"2026-11","socket:type2_combo":"2"}},
+{"id":"on14496632130","lat":50.91491,"lon":13.345453,"src":"o","tags":{"capacity":"2","fee":"yes","operator":"Mer","osm":"2026-12","socket:type2_combo":"2"}},
+{"id":"on14496783450","lat":50.914898,"lon":13.345503,"src":"o","tags":{"operator":"Mer","osm":"2026-12","socket:type2_combo":"2"}},
 {"id":"on3649055613","lat":50.652311,"lon":13.062681,"src":"o","tags":{"capacity":"4","fee":"yes","osm":"2016-12","socket:cee_blue":"4"}},
 {"id":"on4305538089","lat":50.898442,"lon":13.691199,"src":"o","tags":{"capacity":"10","operator":"Selectrona GmbH/ENSO","osm":"2026-02"}},
 {"id":"on4864188189","lat":50.909383,"lon":13.341434,"src":"o","tags":{"capacity":"2","operator":"Stadtwerke Freiberg","osm":"2025-11","socket:type2":"2"}},
