@@ -2,7 +2,7 @@
 
 Ladelog ist ein persönliches Logbuch für das Laden eines Elektroautos. Die Seite hält jede Ladung fest, vergleicht die Kosten mit einem Benziner und zeigt eine Ladekarte für Deutschland. Sie läuft als einzelne Datei über GitHub Pages und lässt sich auf dem iPhone als App auf den Homescreen legen.
 
-**Aktuelle Version: 2.6.3 vom 11.12.2026**
+**Aktuelle Version: 2.6.4 vom 26.12.2026**
 
 ## Versionsverlauf
 
@@ -10,6 +10,7 @@ Ladelog ist ein persönliches Logbuch für das Laden eines Elektroautos. Die Sei
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 2.6.4 | 26.12.2026 | Akku vorher und nachher sind wieder freiwillig. Ohne die Werte wird für die angrenzenden Strecken kein Verbrauch berechnet |
 | 2.6.3 | 11.12.2026 | Strom statt Konfetti: Beim Speichern schlagen Blitze ein, kleine Blitze sprühen aus der Mitte, dazu Schockwelle und Leuchten am Rand. Alle Effekte laufen jetzt auf der Grafikkarte und ruckeln nicht mehr, auch bei Trophäen und Wrapped |
 | 2.6.2 | 07.12.2026 | Akku vorher und nachher sind beim Erfassen einer neuen Ladung Pflicht. Ältere Ladungen lassen sich weiter ohne speichern. Hinweis bei möglichem Zahlendreher, wenn der Akku vor der Ladung voller ist als nach der Ladung davor |
 | 2.6.1 | 07.12.2026 | Verbrauch pro Ladung korrigiert: Statt kWh der Ladung geteilt durch Kilometer seit der letzten Ladung zählt jetzt der Akku, der zwischen zwei Ladungen verbraucht wurde. Neue Felder „Akku vorher/nachher in %“, Angaben wie „von 54% auf 97%“ in alten Notizen werden erkannt. Gilt auch für Gesamtverbrauch, Winter-Malus und Hall of Fame |

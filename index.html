@@ -455,7 +455,7 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
     <div class="log" id="log"></div>
   </section>
 
-  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.3</button> · <span id="verDate">11.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
+  <footer>LADELOG · <button type="button" class="verbtn" id="verBtn">Version 2.6.4</button> · <span id="verDate">26.12.2026</span><br>Daten liegen in diesem Browser und, wenn verbunden, im privaten GitHub-Repo (⚙ → Synchronisation)<br>Copyright by GrizzBln</footer>
 </main>
 
 <button class="fab disp" id="fab" aria-label="Ladung loggen">
@@ -494,8 +494,8 @@ footer{text-align:center;font:11px ui-monospace,Menlo,monospace;color:var(--mute
       <label>Gratis?<span class="sw"><input type="checkbox" id="fFree"><i></i><span>Kostenlos geladen</span></span></label>
     </div>
     <div class="grid2">
-      <label>Akku vorher in %<input type="number" id="fSocA" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 30"></label>
-      <label>Akku nachher in %<input type="number" id="fSocB" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 80"></label>
+      <label>Akku vorher % (optional)<input type="number" id="fSocA" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 30"></label>
+      <label>Akku nachher % (optional)<input type="number" id="fSocB" step="1" min="0" max="100" inputmode="numeric" placeholder="z. B. 80"></label>
     </div>
     <div class="sochint" id="fSocHint" hidden></div>
     <div id="fPayBox">
@@ -650,6 +650,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
    Dritte Zahl: kleine Ergänzungen und Korrekturen.
    Der Kopf zeigt nur die ersten zwei Stellen, die Fußzeile die volle Nummer mit Datum. */
 const CHANGELOG=[
+ ['2.6.4','26.12.2026','Akku vorher und nachher sind wieder freiwillig. Ohne die Werte lässt sich eine Ladung speichern, für die angrenzenden Strecken wird dann kein Verbrauch berechnet'],
  ['2.6.3','11.12.2026','Strom statt Konfetti: Beim Speichern schlagen Blitze ein, kleine Blitze sprühen aus der Mitte, dazu Schockwelle und Leuchten am Rand. Alle Effekte laufen jetzt auf der Grafikkarte und ruckeln nicht mehr, auch bei Trophäen und Wrapped'],
  ['2.6.2','07.12.2026','Akku vorher und nachher sind beim Erfassen einer neuen Ladung Pflicht, damit keine Lücken im Verbrauch entstehen. Ältere Ladungen lassen sich weiter ohne speichern. Hinweis bei möglichem Zahlendreher, wenn der Akku vor der Ladung voller ist als nach der Ladung davor'],
  ['2.6.1','07.12.2026','Verbrauch pro Ladung korrigiert: Bisher wurden die kWh der Ladung durch die Kilometer seit der letzten Ladung geteilt, das ergab nach Teilladungen Werte wie 320 kWh/100 km. Jetzt zählt, wie viel Akku zwischen zwei Ladungen verbraucht wurde. Neue Felder „Akku vorher/nachher in %“, ältere Angaben wie „von 54% auf 97%“ in der Notiz werden erkannt. Gilt auch für Gesamtverbrauch, Winter-Malus und Hall of Fame'],
@@ -1308,7 +1309,7 @@ function openAdd(id){
       $('#fKwh').value=c.kwh||'';setFree(!(c.cost>0));if(c.cost>0)$('#fCost').value=c.cost;$('#fOdo').value=c.odo||'';$('#fNote').value=c.note||'';setPayer(c.payer||'');const so=socOf(c);$('#fSocA').value=so&&so.a!==null?so.a:'';$('#fSocB').value=so&&so.b!==null?so.b:''}
   }
   if(!editingId){$('#fDate').value=nowLocal();setFree(false);let lp='';try{lp=localStorage.getItem(PAYER_KEY)||''}catch(e){}setPayer(PAYERS.includes(lp)?lp:'')}
-  ['#fSocA','#fSocB'].forEach(q=>{$(q).required=!editingId;$(q).setCustomValidity('')});socHint();
+  ['#fSocA','#fSocB'].forEach(q=>{$(q).setCustomValidity('')});socHint();
   $('#fTitle').textContent=editingId?'Ladung bearbeiten':'Neue Ladung';
   $('#fSubmit').textContent=editingId?'⚡ Änderungen speichern':'⚡ Speichern';
   prev();tick();dAdd.showModal();
@@ -1502,9 +1503,9 @@ function scanFill(r){
   prev();
   if(!got.length){scanSt('<b>Keine Ladedaten gefunden.</b> Am besten die Zusammenfassung aus der Lade-App nehmen, auf der kWh und Betrag stehen.','err');return}
   const price=r.kwh>0&&r.cost>0?` · ${nf(r.cost/r.kwh*100,1)} ct/kWh`:'';
-  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand, Akku vorher/nachher${r.cost>0?(paySel?' und Zahler ('+esc(payerValue()||'Andere')+')':' und wer bezahlt hat'):''} bitte selbst ${r.cost>0&&paySel?'prüfen':'eintragen'}.`);
+  scanSt(`✔ <b>Übernommen:</b> ${esc(got.join(' · '))}${price}<br>${miss.length?'Bitte prüfen: '+esc(miss.join(', '))+'. ':''}Kilometerstand${r.cost>0?(paySel?' und Zahler ('+esc(payerValue()||'Andere')+')':' und wer bezahlt hat'):''} bitte selbst ${r.cost>0&&paySel?'prüfen':'eintragen'}.`);
   tick();
-  const need=['#fOdo','#fSocA','#fSocB'].map(q=>$(q)).find(x=>!x.value);
+  const need=['#fOdo'].map(q=>$(q)).find(x=>!x.value);
   if(need){const o=need;o.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>o.focus({preventScroll:true}),350)}
 }
 $('#scanBtn').onclick=()=>{actx();$('#scanIn').click()};
