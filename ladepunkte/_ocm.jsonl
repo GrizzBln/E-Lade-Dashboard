@@ -1,4 +1,4 @@
-{"t": "2026-12-21"}
+{"t": "2026-12-27"}
 {"city":"Winterberg","cost":"","date":"2018-02-09","id":"c100012","lat":51.161427,"lon":8.484064,"name":"Neuastenberger Straße","ok":true,"plz":"59955","sock":{"type2":[1,11.0]},"street":"Neuastenberger Straße 15"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100023","lat":48.28611,"lon":10.64963,"name":"E-Bike Station Naturfreibad","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Schmutterweg 6"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100024","lat":48.290955,"lon":10.657497,"name":"E-Bike Station Gasthof Traube","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Augsburger Straße 6"}
@@ -17409,9 +17409,9 @@
 {"city":"Stuhr","cost":"","date":"2026-09-20","id":"c509237","lat":52.993737,"lon":8.76874,"name":"Etelser Käsewerk / Delmenhorster Straße","ok":true,"plz":"28816","sock":{"type2":[5,22.0]},"street":"Delmenhorster Str. 22"}
 {"city":"Freiburg","cost":"","date":"2026-09-26","id":"c509274","lat":47.991751,"lon":7.789347,"name":"Aral pulse","ok":true,"plz":"79111","sock":{"type2_combo":[8,300.0]},"street":"Bötzinger Str. 19"}
 {"city":"Weyhe","cost":"","date":"2026-09-19","id":"c509421","lat":52.98376,"lon":8.835404,"name":"Gemeinde Weyhe, Rathaus","ok":true,"plz":"28844","sock":{"type2_combo":[1,22.0]},"street":"Ratausplatz 1"}
-{"city":"Isny im Allgäu","cost":"","date":"2026-12-21","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
-{"city":"Waxweiler","cost":"","date":"2026-12-21","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
-{"city":"Blankenheim","cost":"","date":"2026-12-21","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
+{"city":"Isny im Allgäu","cost":"","date":"2026-12-27","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
+{"city":"Waxweiler","cost":"","date":"2026-12-27","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
+{"city":"Blankenheim","cost":"","date":"2026-12-27","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
 {"city":"Rüdenhausen","cost":"","date":"2026-09-24","id":"c510293","lat":49.770109,"lon":10.339823,"name":"mblty Rüdenhausen Truck","ok":true,"plz":"97355","sock":{"type2_combo":[3,400.0]},"street":"Marktstraße 37"}
 {"city":"Schnelldorf","cost":"","date":"2026-09-24","id":"c510294","lat":49.171794,"lon":10.240023,"name":"mblty Schnelldorf Truck","ok":true,"plz":"91625","sock":{"type2_combo":[3,340.0]},"street":"Rudolf-Diesel-Straße 1"}
 {"city":"Niederaula","cost":"","date":"2026-09-24","id":"c510295","lat":50.778125,"lon":9.588028,"name":"mblty Niederaula Truck","ok":true,"plz":"36272","sock":{"type2_combo":[2,340.0]},"street":"Jossastraße"}
@@ -17421,9 +17421,9 @@
 {"city":"Olpenitz","cost":"","date":"2026-10-07","id":"c511104","lat":54.658771,"lon":10.030781,"name":"ORO Ladepunkt","ok":true,"plz":"24376","sock":{},"street":"Strandpromenade"}
 {"city":"Kappeln","cost":"","date":"2026-10-07","id":"c511105","lat":54.665914,"lon":9.932608,"name":"Penny","ok":true,"plz":"24376","sock":{},"street":"Ziegeleiweg"}
 {"city":"Hannover","cost":"0","date":"2015-07-22","id":"c51113","lat":52.380399,"lon":9.681115,"name":"Rollercenter Steinfeld","ok":true,"plz":"30453","sock":{"schuko":[5,3.7]},"street":"Wunstorfer Straße 109"}
-{"city":"Konstanz","cost":"","date":"2026-12-21","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
-{"city":"Singen","cost":"","date":"2026-12-21","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
-{"city":"Reutlingen","cost":"","date":"2026-12-21","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
+{"city":"Konstanz","cost":"","date":"2026-12-27","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
+{"city":"Singen","cost":"","date":"2026-12-27","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
+{"city":"Reutlingen","cost":"","date":"2026-12-27","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
 {"city":"Dransfeld","cost":"","date":"2015-07-23","id":"c51157","lat":51.502348,"lon":9.760678,"name":"Gerlandstraße","ok":true,"plz":"37127","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Gerlandstraße 22"}
 {"city":"Adelebsen","cost":"","date":"2015-07-23","id":"c51158","lat":51.581472,"lon":9.75585,"name":"Rathaus","ok":true,"plz":"37139","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Angerstraße 2"}
 {"city":"Vaterstetten","cost":"","date":"2026-10-13","id":"c511584","lat":48.14498,"lon":11.790812,"name":"IONITY Parsdorf","ok":true,"plz":"85599","sock":{"type2_combo":[24,400.0]},"street":"Von-Myra-Straße 6"}
@@ -17588,6 +17588,7 @@
 {"city":"Wülfrath","cost":"","date":"2026-12-11","id":"c516834","lat":51.282719,"lon":7.029978,"name":"Parkplatz Zur Loev 2","ok":true,"plz":"42489","sock":{"type2":[2,22.0]},"street":"Zur Loev 2"}
 {"city":"Gummersbach","cost":"","date":"2026-12-13","id":"c517011","lat":51.003203,"lon":7.574188,"name":"Am alten Bahnhof","ok":true,"plz":"51645","sock":{},"street":"Am alten Bahnhof"}
 {"city":"Hohn","cost":"Kostenpflichtiges Laden. Aktuelle Ladepreise werden vor Ladebeginn über den QR-Code angeze","date":"2026-12-17","id":"c517524","lat":54.295134,"lon":9.501984,"name":"Ladestation Tischlermeister Michael Storm","ok":true,"plz":"24806","sock":{"type2":[2,22.0]},"street":"Hohe Straße 15"}
+{"city":"Jena","cost":"0,53 €/kWh","date":"2026-12-24","id":"c518259","lat":50.929036,"lon":11.587133,"name":"Stadtwerke Jena-Ladestation","ok":true,"plz":"07743","sock":{"type2":[6,22.0]},"street":"Weigelstraße 7"}
 {"city":"Lehrte","cost":"Free","date":"2016-02-07","id":"c52170","lat":52.374459,"lon":9.984672,"name":"Baumarkt Obi","ok":true,"plz":"31275","sock":{"schuko":[2,3.7]},"street":"Germaniastraße 18"}
 {"city":"Wathlingen","cost":"0","date":"2015-08-23","id":"c52179","lat":52.536339,"lon":10.149829,"name":"Ladepunkt Wathlingen","ok":true,"plz":"29339","sock":{"schuko":[2,3.7],"type2":[1,22.0]},"street":"Am Bahnhof 1"}
 {"city":"Darmstadt","cost":"","date":"2019-10-15","id":"c52180","lat":49.888622,"lon":8.658432,"name":"BMW Niederlassung in Darmstadt","ok":true,"plz":"64289","sock":{"type2":[1,22.0],"type2_combo":[1,50.0]},"street":"Marburgerstraße 22"}
@@ -18574,7 +18575,7 @@
 {"city":"Vastorf","cost":"","date":"2015-11-24","id":"c57124","lat":53.208094,"lon":10.53174,"name":"Manzke Beton","ok":true,"plz":"21397","sock":{"type2":[1,3.7]},"street":"Am Klockenberg 7"}
 {"city":"Jena","cost":"","date":"2015-11-24","id":"c57125","lat":50.947763,"lon":11.604544,"name":"Wohngebiet \"Immergrün\"","ok":true,"plz":"07743","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Zeitzer Straße"}
 {"city":"Jena","cost":"","date":"2015-11-24","id":"c57126","lat":50.926349,"lon":11.563627,"name":"Friedrich-Schelling-Straße","ok":true,"plz":"07745","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Friedrich-Schelling-Straße"}
-{"city":"Jena","cost":"","date":"2015-11-24","id":"c57127","lat":50.928414,"lon":11.586028,"name":"Eichplatz","ok":true,"plz":"07743","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Eichplatz"}
+{"city":"Jena","cost":"","date":"2026-12-24","id":"c57127","lat":50.928414,"lon":11.586028,"name":"Eichplatz","ok":true,"plz":"07743","sock":{"type2":[4,22.0]},"street":"Eichplatz"}
 {"city":"Mindelheim","cost":"","date":"2015-11-24","id":"c57128","lat":48.03512,"lon":10.50635,"name":"Zählerrevision Bauer","ok":true,"plz":"87719","sock":{"type2":[2,22.0]},"street":"Breitenbergstraße 2"}
 {"city":"Landkreis Landsberg am Lech","cost":"2,49€ pro Stunde","date":"2015-11-24","id":"c57130","lat":48.06774,"lon":10.85915,"name":"Autohaus Medele & Geyer","ok":true,"plz":"86899","sock":{"type2":[2,22.0]},"street":"Justus-von-Liebig-Straße 2"}
 {"city":"Berlin","cost":"","date":"2015-11-24","id":"c57131","lat":52.495345,"lon":13.308972,"name":"Wittelsbacherstraße","ok":true,"plz":"10707","sock":{"type2":[2,11.0]},"street":"Wittelsbacherstraße 19"}
@@ -22285,7 +22286,7 @@
 {"city":"Erfurt","cost":"","date":"2017-05-02","id":"c87217","lat":51.032712,"lon":11.039264,"name":"Kia Autohaus Möller","ok":true,"plz":"99087","sock":{"type2":[1,22.0]},"street":"Friedrich-Glenck-Straße 3"}
 {"city":"Münsingen","cost":"","date":"2017-05-02","id":"c87218","lat":48.410501,"lon":9.491027,"name":"Mobilitätszentrum","ok":true,"plz":"72525","sock":{"type2":[2,22.0]},"street":"Bahnhofstraße 3"}
 {"city":"Tübingen","cost":"5€ / 4h","date":"2017-05-02","id":"c87219","lat":48.52944,"lon":9.0531,"name":"Ladepunkt Obere Schillerstraße","ok":true,"plz":"72076","sock":{"type2":[1,3.7]},"street":"Obere Schillerstraße 52"}
-{"city":"Sinsheim","cost":"","date":"2017-05-02","id":"c87221","lat":49.240887,"lon":8.895077,"name":"Hotel Sinsheim","ok":true,"plz":"74889","sock":{"schuko":[11,3.7]},"street":"In der Au 25"}
+{"city":"Sinsheim","cost":"","date":"2026-12-25","id":"c87221","lat":49.240887,"lon":8.895077,"name":"Hotel Sinsheim","ok":true,"plz":"74889","sock":{"schuko":[11,3.7]},"street":"In der Au 25"}
 {"city":"Hürup","cost":"","date":"2017-05-02","id":"c87222","lat":54.74916,"lon":9.5278,"name":"Amt Hürup","ok":true,"plz":"24975","sock":{"type2":[2,22.0]},"street":"Schulstraße 1"}
 {"city":"Gondelsheim","cost":"","date":"2017-05-02","id":"c87223","lat":49.06132,"lon":8.65841,"name":"Saalbachhalle","ok":true,"plz":"75053","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Bruchsaler Straße 30"}
 {"city":"Kleve","cost":"","date":"2017-05-02","id":"c87224","lat":51.786633,"lon":6.134877,"name":"Parkhaus Stechbahn","ok":true,"plz":"47533","sock":{"schuko":[1,3.7],"type2":[1,11.0]},"street":"Stechbahn 24"}
