@@ -1,9 +1,9 @@
 {
- "e10": 1.866,
- "super": 1.922,
- "diesel": 2.075,
- "stand": "2026-12-31T00:45:02+01:00",
- "abgerufen": "2026-12-31T00:47:00+01:00",
+ "e10": 1.92,
+ "super": 1.978,
+ "diesel": 2.116,
+ "stand": "2026-12-31T14:00:01+01:00",
+ "abgerufen": "2026-12-31T14:04:23+01:00",
  "quelle": "benzinpreis-aktuell.de",
  "url": "https://www.benzinpreis-aktuell.de"
 }
