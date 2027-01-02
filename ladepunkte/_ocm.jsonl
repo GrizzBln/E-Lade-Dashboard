@@ -1,4 +1,4 @@
-{"t": "2026-12-27"}
+{"t": "2027-01-02"}
 {"city":"Winterberg","cost":"","date":"2018-02-09","id":"c100012","lat":51.161427,"lon":8.484064,"name":"Neuastenberger Straße","ok":true,"plz":"59955","sock":{"type2":[1,11.0]},"street":"Neuastenberger Straße 15"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100023","lat":48.28611,"lon":10.64963,"name":"E-Bike Station Naturfreibad","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Schmutterweg 6"}
 {"city":"Fischach","cost":"","date":"2018-02-09","id":"c100024","lat":48.290955,"lon":10.657497,"name":"E-Bike Station Gasthof Traube","ok":true,"plz":"86850","sock":{"schuko":[3,2.3]},"street":"Augsburger Straße 6"}
@@ -13884,7 +13884,7 @@
 {"city":"Wittenburg","cost":"0.69€/kWh","date":"2024-07-29","id":"c301703","lat":53.501867,"lon":11.087608,"name":"Ionity Wittenburg","ok":true,"plz":"19243","sock":{"type2_combo":[6,350.0]},"street":"Hagenower Chaussee"}
 {"city":"Quickborn","cost":"0.69€/kWh","date":"2024-07-29","id":"c301704","lat":53.742827,"lon":9.943171,"name":"Ionity Quickborn","ok":true,"plz":"25451","sock":{"type2_combo":[12,350.0]},"street":"Auf dem Halenberg"}
 {"city":"Bornheim","cost":"0.69€/kWh","date":"2024-07-29","id":"c301705","lat":50.762035,"lon":7.029519,"name":"Ionity Bornheim","ok":true,"plz":"53332","sock":{"type2_combo":[6,350.0]},"street":"Carl-Benz-Straße"}
-{"city":"","cost":"0.69€/kWh","date":"2024-07-29","id":"c301706","lat":50.562653,"lon":7.527566,"name":"Ionity Oberhonnefeld","ok":true,"plz":"56587","sock":{"type2_combo":[12,350.0]},"street":"L 266"}
+{"city":"","cost":"0.69€/kWh","date":"2026-12-27","id":"c301706","lat":50.562653,"lon":7.527566,"name":"Ionity Oberhonnefeld","ok":true,"plz":"56587","sock":{"type2_combo":[12,350.0]},"street":"L 266"}
 {"city":"","cost":"0.69€/kWh","date":"2024-07-29","id":"c301707","lat":49.456328,"lon":7.797371,"name":"Ionity Kaiserslautern","ok":true,"plz":"67657","sock":{"type2_combo":[6,350.0]},"street":"Mainzer Straße"}
 {"city":"","cost":"0.69€/kWh","date":"2024-07-29","id":"c301708","lat":47.811904,"lon":10.302936,"name":"Ionity Dietmannsried","ok":true,"plz":"87463","sock":{"type2_combo":[12,350.0]},"street":"Glaserstraße"}
 {"city":"Zella-Mehlis","cost":"0.69€/kWh","date":"2024-07-29","id":"c301709","lat":50.644224,"lon":10.685195,"name":"Ionity Zella-Mehlis","ok":true,"plz":"98544","sock":{"type2_combo":[6,350.0]},"street":"An der Quelle"}
@@ -17409,9 +17409,9 @@
 {"city":"Stuhr","cost":"","date":"2026-09-20","id":"c509237","lat":52.993737,"lon":8.76874,"name":"Etelser Käsewerk / Delmenhorster Straße","ok":true,"plz":"28816","sock":{"type2":[5,22.0]},"street":"Delmenhorster Str. 22"}
 {"city":"Freiburg","cost":"","date":"2026-09-26","id":"c509274","lat":47.991751,"lon":7.789347,"name":"Aral pulse","ok":true,"plz":"79111","sock":{"type2_combo":[8,300.0]},"street":"Bötzinger Str. 19"}
 {"city":"Weyhe","cost":"","date":"2026-09-19","id":"c509421","lat":52.98376,"lon":8.835404,"name":"Gemeinde Weyhe, Rathaus","ok":true,"plz":"28844","sock":{"type2_combo":[1,22.0]},"street":"Ratausplatz 1"}
-{"city":"Isny im Allgäu","cost":"","date":"2026-12-27","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
-{"city":"Waxweiler","cost":"","date":"2026-12-27","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
-{"city":"Blankenheim","cost":"","date":"2026-12-27","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
+{"city":"Isny im Allgäu","cost":"","date":"2027-01-02","id":"c509602","lat":47.678539,"lon":10.031028,"name":"Waldbad Camping Isny (PowerGo)","ok":true,"plz":"88316","sock":{"type2":[2,22.0]},"street":"Lohbauerstraße 59,"}
+{"city":"Waxweiler","cost":"","date":"2027-01-02","id":"c509603","lat":50.108337,"lon":6.349498,"name":"Campingplatz Heilhauser Mühle (PowerGo)","ok":true,"plz":"54649","sock":{"type2":[2,22.0]},"street":"Heilhausermühle 1"}
+{"city":"Blankenheim","cost":"","date":"2027-01-02","id":"c509604","lat":50.416107,"lon":6.717955,"name":"Eifel-Camp (PowerGo)","ok":true,"plz":"53945","sock":{"type2":[2,22.0]},"street":"Am Freilinger See 1"}
 {"city":"Rüdenhausen","cost":"","date":"2026-09-24","id":"c510293","lat":49.770109,"lon":10.339823,"name":"mblty Rüdenhausen Truck","ok":true,"plz":"97355","sock":{"type2_combo":[3,400.0]},"street":"Marktstraße 37"}
 {"city":"Schnelldorf","cost":"","date":"2026-09-24","id":"c510294","lat":49.171794,"lon":10.240023,"name":"mblty Schnelldorf Truck","ok":true,"plz":"91625","sock":{"type2_combo":[3,340.0]},"street":"Rudolf-Diesel-Straße 1"}
 {"city":"Niederaula","cost":"","date":"2026-09-24","id":"c510295","lat":50.778125,"lon":9.588028,"name":"mblty Niederaula Truck","ok":true,"plz":"36272","sock":{"type2_combo":[2,340.0]},"street":"Jossastraße"}
@@ -17421,9 +17421,9 @@
 {"city":"Olpenitz","cost":"","date":"2026-10-07","id":"c511104","lat":54.658771,"lon":10.030781,"name":"ORO Ladepunkt","ok":true,"plz":"24376","sock":{},"street":"Strandpromenade"}
 {"city":"Kappeln","cost":"","date":"2026-10-07","id":"c511105","lat":54.665914,"lon":9.932608,"name":"Penny","ok":true,"plz":"24376","sock":{},"street":"Ziegeleiweg"}
 {"city":"Hannover","cost":"0","date":"2015-07-22","id":"c51113","lat":52.380399,"lon":9.681115,"name":"Rollercenter Steinfeld","ok":true,"plz":"30453","sock":{"schuko":[5,3.7]},"street":"Wunstorfer Straße 109"}
-{"city":"Konstanz","cost":"","date":"2026-12-27","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
-{"city":"Singen","cost":"","date":"2026-12-27","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
-{"city":"Reutlingen","cost":"","date":"2026-12-27","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
+{"city":"Konstanz","cost":"","date":"2027-01-02","id":"c511252","lat":47.677933,"lon":9.147928,"name":"Konstanz DC 40","ok":true,"plz":"78467","sock":{"type2_combo":[1,40.0]},"street":"Macairestraße 5"}
+{"city":"Singen","cost":"","date":"2027-01-02","id":"c511253","lat":47.758823,"lon":8.875456,"name":"Singen DC 240","ok":true,"plz":"78224","sock":{"type2_combo":[2,240.0]},"street":"Pfaffenhäule 58"}
+{"city":"Reutlingen","cost":"","date":"2027-01-02","id":"c511254","lat":48.499823,"lon":9.153312,"name":"Reutlingen MAX 240","ok":true,"plz":"72770","sock":{"type2_combo":[2,240.0]},"street":"Carl-Zeiss-Straße 71"}
 {"city":"Dransfeld","cost":"","date":"2015-07-23","id":"c51157","lat":51.502348,"lon":9.760678,"name":"Gerlandstraße","ok":true,"plz":"37127","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Gerlandstraße 22"}
 {"city":"Adelebsen","cost":"","date":"2015-07-23","id":"c51158","lat":51.581472,"lon":9.75585,"name":"Rathaus","ok":true,"plz":"37139","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Angerstraße 2"}
 {"city":"Vaterstetten","cost":"","date":"2026-10-13","id":"c511584","lat":48.14498,"lon":11.790812,"name":"IONITY Parsdorf","ok":true,"plz":"85599","sock":{"type2_combo":[24,400.0]},"street":"Von-Myra-Straße 6"}
@@ -17589,6 +17589,14 @@
 {"city":"Gummersbach","cost":"","date":"2026-12-13","id":"c517011","lat":51.003203,"lon":7.574188,"name":"Am alten Bahnhof","ok":true,"plz":"51645","sock":{},"street":"Am alten Bahnhof"}
 {"city":"Hohn","cost":"Kostenpflichtiges Laden. Aktuelle Ladepreise werden vor Ladebeginn über den QR-Code angeze","date":"2026-12-17","id":"c517524","lat":54.295134,"lon":9.501984,"name":"Ladestation Tischlermeister Michael Storm","ok":true,"plz":"24806","sock":{"type2":[2,22.0]},"street":"Hohe Straße 15"}
 {"city":"Jena","cost":"0,53 €/kWh","date":"2026-12-24","id":"c518259","lat":50.929036,"lon":11.587133,"name":"Stadtwerke Jena-Ladestation","ok":true,"plz":"07743","sock":{"type2":[6,22.0]},"street":"Weigelstraße 7"}
+{"city":"Vechta","cost":"","date":"2026-12-31","id":"c519133","lat":52.722236,"lon":8.262692,"name":"Alter Flugplatz","ok":true,"plz":"49377","sock":{},"street":"Alter Flugplatz"}
+{"city":"Brühl","cost":"","date":"2026-12-31","id":"c519359","lat":50.82954,"lon":6.887895,"name":"Von-Heinsberg-Straße 14","ok":true,"plz":"50321","sock":{},"street":"Von-Heinsberg-Straße 14"}
+{"city":"Erfurt","cost":"","date":"2027-01-01","id":"c519405","lat":51.012264,"lon":10.988212,"name":"IONITY Erfurt","ok":true,"plz":"99091","sock":{"type2_combo":[8,400.0]},"street":"Dubliner Straße"}
+{"city":"Waldkirch","cost":"Variabler Ad-hoc-Preis je kWh, Änderungen alle 15 Minuten möglich. Aktueller Preis auf der","date":"2027-01-01","id":"c519406","lat":48.087461,"lon":7.94649,"name":"Firstcharge Fachmarktzentrum Waldkirch","ok":true,"plz":"79183","sock":{"type2_combo":[2,300.0]},"street":"Industriestraße 2-8"}
+{"city":"Breisach am Rhein","cost":"Variabler Ad-hoc-Preis je kWh, Änderungen alle 15 Minuten möglich. Aktueller Preis auf der","date":"2027-01-01","id":"c519407","lat":48.033026,"lon":7.591508,"name":"Firstcharge Fachmarktzentrum Breisach","ok":true,"plz":"79206","sock":{"type2_combo":[4,300.0]},"street":"Zum Kaiserstuhl 2"}
+{"city":"Waldkirch","cost":"Variabler Ad-hoc-Preis je kWh, Änderungen alle 15 Minuten möglich. Aktueller Preis auf der","date":"2027-01-01","id":"c519408","lat":48.085281,"lon":7.947648,"name":"Firstcharge Burger King & Rees Waldkirch","ok":true,"plz":"79183","sock":{"type2_combo":[2,200.0]},"street":"Stahlhofstr. 5"}
+{"city":"Kaufungen","cost":"QR-Code: 0,45 €/kWh, Fr 12 bis Mo 12 Uhr 0,37 €/kWh bis 31.03.2027. Je Start 0,50 €. Ab 2 ","date":"2027-01-01","id":"c519505","lat":51.28664,"lon":9.617035,"name":"Hotel am Steinertsee - Kassel-Ost","ok":true,"plz":"34260","sock":{"type2_cable":[2,22.0]},"street":"Am Steinertsee 1"}
+{"city":"Kaufungen","cost":"QR-Code: 0,45 €/kWh, Fr 12 bis Mo 12 Uhr 0,37 €/kWh bis 31.03.2027. Je Start 0,50 €. Ab 2 ","date":"2027-01-01","id":"c519506","lat":51.286391,"lon":9.617203,"name":"Hotel am Steinertsee - Kassel-Ost","ok":true,"plz":"34260","sock":{"type2_cable":[4,22.0]},"street":"Am Steinertsee 3"}
 {"city":"Lehrte","cost":"Free","date":"2016-02-07","id":"c52170","lat":52.374459,"lon":9.984672,"name":"Baumarkt Obi","ok":true,"plz":"31275","sock":{"schuko":[2,3.7]},"street":"Germaniastraße 18"}
 {"city":"Wathlingen","cost":"0","date":"2015-08-23","id":"c52179","lat":52.536339,"lon":10.149829,"name":"Ladepunkt Wathlingen","ok":true,"plz":"29339","sock":{"schuko":[2,3.7],"type2":[1,22.0]},"street":"Am Bahnhof 1"}
 {"city":"Darmstadt","cost":"","date":"2019-10-15","id":"c52180","lat":49.888622,"lon":8.658432,"name":"BMW Niederlassung in Darmstadt","ok":true,"plz":"64289","sock":{"type2":[1,22.0],"type2_combo":[1,50.0]},"street":"Marburgerstraße 22"}
@@ -23160,7 +23168,7 @@
 {"city":"Wittlich","cost":"","date":"2017-08-29","id":"c92149","lat":49.985806,"lon":6.88645,"name":"E-Bike Station Platz an der Lieser","ok":true,"plz":"54516","sock":{"schuko":[3,2.3]},"street":"Platz an der Lieser"}
 {"city":"Twistringen","cost":"Frei","date":"2017-08-29","id":"c92150","lat":52.800879,"lon":8.640036,"name":"Volksbank","ok":true,"plz":"27239","sock":{"type2":[2,22.0]},"street":"Kirchstraße 7"}
 {"city":"Mülheim an der Ruhr","cost":"Frei","date":"2017-08-29","id":"c92151","lat":51.414551,"lon":6.867629,"name":"Audi Wolf","ok":true,"plz":"45481","sock":{"type2":[4,22.0]},"street":"Düsseldorfer Straße 261"}
-{"city":"Bad Münstereifel","cost":"","date":"2017-08-29","id":"c92152","lat":50.548363,"lon":6.763159,"name":"Parkplatz St. Angela Gymnasium","ok":true,"plz":"53902","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Sittardweg"}
+{"city":"Bad Münstereifel","cost":"","date":"2026-12-30","id":"c92152","lat":50.548363,"lon":6.763159,"name":"Parkplatz St. Angela Gymnasium","ok":true,"plz":"53902","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Sittardweg"}
 {"city":"Bad Oldesloe","cost":"","date":"2017-08-29","id":"c92156","lat":53.811798,"lon":10.369866,"name":"Parkplatz Stormarnhalle Exer","ok":true,"plz":"23843","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Konrad-Adenauer-Ring"}
 {"city":"Hamburg","cost":"€1.73 + €0.3213/kWh; Andere Tarife möglich","date":"2017-09-04","id":"c92157","lat":53.590987,"lon":9.991007,"name":"Schrammsweg","ok":true,"plz":"20249","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Schrammsweg 29"}
 {"city":"Hamburg","cost":"€1.73 + €0.3213/kWh; Andere Tarife möglich","date":"2017-09-10","id":"c92158","lat":53.588442,"lon":10.016322,"name":"Barmbeker Straße","ok":true,"plz":"22303","sock":{"schuko":[2,3.7],"type2":[2,22.0]},"street":"Barmbeker Straße 62"}
